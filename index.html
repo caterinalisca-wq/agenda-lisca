@@ -501,13 +501,13 @@
         <div class="space-y-2">
           <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-sand border border-sandDark text-xs font-bold text-espresso cursor-pointer w-full">
             <input id="sessionRepeatWeeklyInput" type="checkbox" class="accent-terracotta rounded" />
-            <span>Ripeti ogni settimana (8 settimane totali, saltando festività)</span>
+            <span>Ripeti ogni settimana (saltando festività)</span>
           </label>
 
           <div id="deleteRepeatWeeklyBox" class="hidden">
             <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-bordeauxSoft/70 border border-bordeaux/25 text-xs font-bold text-bordeaux cursor-pointer w-full">
               <input id="sessionDeleteRepeatWeeklyInput" type="checkbox" class="accent-bordeaux rounded" />
-              <span>Ripeti ogni settimana all'eliminazione (elimina anche nelle prossime 8 settimane)</span>
+              <span>Ripeti ogni settimana all'eliminazione (elimina anche nelle settimane successive)</span>
             </label>
           </div>
         </div>
@@ -663,9 +663,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // 1. COSTANTI, TARIFFE E CALCOLO FESTIVITÀ / TRIMESTRI
-    // =========================================================================
     const STORAGE_KEY_STATE = 'agenda_lisca_pedagogista_v1';
     const STORAGE_KEY_CLOUD = 'agenda_lisca_cloud_cfg_v1';
 
@@ -726,7 +723,6 @@
       });
     }
 
-    // Tariffa esatta in base a tipologia e data (Gruppo: €35 fino al 31/12/2026, €40 dal 01/01/2027)
     function getRateForService(serviceType, isoDate) {
       switch (serviceType) {
         case 'gruppo': {
@@ -820,9 +816,6 @@
       return getHolidaysMapForYear(year, customHolidays).get(isoDate) || null;
     }
 
-    // =========================================================================
-    // 2. STATO INIZIALE & SINCRONIZZAZIONE BIDIREZIONALE (PULL + PUSH)
-    // =========================================================================
     function createInitialState() {
       const todayIso = toIsoDate(new Date());
       return {
@@ -975,7 +968,6 @@
       return `${dbUrl}/agende/${encodeURIComponent(room)}.json${authParam}`;
     }
 
-    // Sincronizzazione: pushOnly=true invia le modifiche locali; pushOnly=false legge e aggiorna se il cloud è più recente
     async function syncWithCloud(pushOnly = false) {
       if (app.isSyncing) return;
       const endpoint = getFirebaseEndpoint();
@@ -1093,9 +1085,6 @@
       }
     }
 
-    // =========================================================================
-    // 3. LOGICA ASSENZE, RECUPERI TRIMESTRALI, SERIE SETTIMANALI & SOSTITUZIONI
-    // =========================================================================
     function getUserById(userId) {
       return app.state.users.find((u) => u.id === userId) || {
         id: userId,
@@ -1105,7 +1094,6 @@
       };
     }
 
-    // Scala automaticamente un recupero attivo dello stesso utente (e trimestre) quando viene svolta una seduta di recupero
     function scaleRecoveryWhenSessionDone(appt) {
       if (!appt || !appt.isRecovery || appt.status !== 'done') return false;
       if (appt.scaledRecoveryId) return false;
@@ -1126,9 +1114,10 @@
       return true;
     }
 
-    function generateWeeklySeriesFromRule(rule, startIsoDate, weeksCount = 8, includeStartWeek = false) {
+    function generateWeeklySeriesFromRule(rule, startIsoDate, weeksCount = 104, includeStartWeek = false) {
       if (!rule || !startIsoDate) return { created: 0, skippedHolidays: 0 };
       const startDt = parseIsoDate(startIsoDate);
+      const endLimitIso = `${startDt.getFullYear() + 1}-12-31`;
       let created = 0;
       let skippedHolidays = 0;
       const startOffset = includeStartWeek ? 0 : 1;
@@ -1136,6 +1125,7 @@
       for (let w = startOffset; w < weeksCount; w++) {
         const nextDt = new Date(startDt.getFullYear(), startDt.getMonth(), startDt.getDate() + (w * 7), 12, 0, 0);
         const nextIso = toIsoDate(nextDt);
+        if (nextIso > endLimitIso) break;
 
         if (getHolidayForDate(nextIso, app.state.customHolidays)) {
           skippedHolidays += 1;
@@ -1160,7 +1150,7 @@
           status: 'scheduled',
           isRecovery: false,
           recoveryId: '',
-          notes: rule.notes || 'Serie settimanale (8 settimane)'
+          notes: rule.notes || 'Serie settimanale ripetibile'
         });
         created += 1;
       }
@@ -1168,14 +1158,17 @@
       return { created, skippedHolidays };
     }
 
-    function deleteWeeklySeriesFromAppointment(appt, weeksCount = 8) {
+    function deleteWeeklySeriesFromAppointment(appt, weeksCount = 104) {
       if (!appt || !appt.date) return 0;
       const startDt = parseIsoDate(appt.date);
+      const endLimitIso = `${startDt.getFullYear() + 1}-12-31`;
       const targetDates = new Set();
 
       for (let w = 0; w < weeksCount; w++) {
         const dt = new Date(startDt.getFullYear(), startDt.getMonth(), startDt.getDate() + (w * 7), 12, 0, 0);
-        targetDates.add(toIsoDate(dt));
+        const iso = toIsoDate(dt);
+        if (iso > endLimitIso) break;
+        targetDates.add(iso);
       }
 
       const matchingAppts = app.state.appointments.filter(
@@ -1387,9 +1380,6 @@
       showNotice(msg);
     }
 
-    // =========================================================================
-    // 4. RENDERING INTERFACCIA
-    // =========================================================================
     function switchTab(tabName) {
       app.activeTab = tabName;
       const sections = {
@@ -1969,9 +1959,6 @@
       renderReportView();
     }
 
-    // =========================================================================
-    // 5. DOWNLOAD RESOCONTO PER SINGOLO BAMBINO / UTENTE (.TXT & .CSV)
-    // =========================================================================
     function buildChildReportText(row, monthStr) {
       const lines = [
         `RESOCONTO MENSILE — DOTT.SSA CATERINA LISCA (PEDAGOGISTA)`,
@@ -2003,7 +1990,8 @@
       lines.push(`Imponibile / Addebiti: ${row.imponibile.toFixed(2)} €`);
       lines.push(`Imposta di bollo (2,00 € se totale > 76,00 €): ${row.bollo.toFixed(2)} €`);
       lines.push(`TOTALE DOVUTO: ${row.totaleDovuto.toFixed(2)} €`);
-      return lines.join('\n');
+      return lines.join('
+');
     }
 
     function triggerFileDownload(content, filename, mimeType) {
@@ -2029,7 +2017,11 @@
       }
 
       const safeSlug = (str) => str.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
-      const fullText = rows.map((r) => buildChildReportText(r, monthStr)).join('\n\n====================\n\n');
+      const fullText = rows.map((r) => buildChildReportText(r, monthStr)).join('
+
+====================
+
+');
       const fileLabel = rows.length === 1 ? safeSlug(rows[0].user.name) : 'tutti_utenti';
       triggerFileDownload(fullText, `resoconto_${fileLabel}_${monthStr}.txt`, 'text/plain;charset=utf-8');
       showNotice(`Resoconto (.txt) scaricato per ${rows.length === 1 ? rows[0].user.name : 'tutti gli utenti'}.`);
@@ -2074,13 +2066,11 @@
 
       const safeSlug = (str) => str.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
       const fileLabel = rows.length === 1 ? safeSlug(rows[0].user.name) : 'tutti_utenti';
-      triggerFileDownload('\uFEFF' + csvRows.join('\n'), `resoconto_${fileLabel}_${monthStr}.csv`, 'text/csv;charset=utf-8');
+      triggerFileDownload('﻿' + csvRows.join('
+'), `resoconto_${fileLabel}_${monthStr}.csv`, 'text/csv;charset=utf-8');
       showNotice(`Resoconto (.csv) scaricato per ${rows.length === 1 ? rows[0].user.name : 'tutti gli utenti'}.`);
     }
 
-    // =========================================================================
-    // 6. MODALI & GESTIONE EVENTI
-    // =========================================================================
     function setQuickNewChildMode(enabled) {
       const box = document.getElementById('quickNewChildBox');
       const inp = document.getElementById('sessionNewUserNameInput');
@@ -2502,8 +2492,8 @@
             };
             app.state.recurringRules.push(activeRule);
           }
-          const res = generateWeeklySeriesFromRule(activeRule, date, 8, !editId);
-          seriesInfo = ` · Serie 8 settimane: +${res.created} sedute${res.skippedHolidays > 0 ? ` (${res.skippedHolidays} festività saltate)` : ''}`;
+          const res = generateWeeklySeriesFromRule(activeRule, date, 104, !editId);
+          seriesInfo = ` · Serie settimanale attiva: +${res.created} sedute${res.skippedHolidays > 0 ? ` (${res.skippedHolidays} festività saltate)` : ''}`;
         }
 
         app.selectedDate = date;
@@ -2519,10 +2509,10 @@
         const repeatDelete = Boolean(document.getElementById('sessionDeleteRepeatWeeklyInput')?.checked);
 
         if (repeatDelete && appt) {
-          const removedCount = deleteWeeklySeriesFromAppointment(appt, 8);
+          const removedCount = deleteWeeklySeriesFromAppointment(appt, 104);
           closeSessionModal();
           persistState(true);
-          showNotice(`Eliminate ${removedCount} sedute della serie settimanale (8 settimane).`);
+          showNotice(`Eliminate ${removedCount} sedute della serie settimanale.`);
           return;
         }
 
@@ -2785,7 +2775,6 @@
       });
     }
 
-    // Avvio applicazione
     window.addEventListener('DOMContentLoaded', () => {
       bindEvents();
       renderAll();
