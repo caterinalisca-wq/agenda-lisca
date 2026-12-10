@@ -1,0 +1,2438 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenda Dott.ssa Caterina Lisca — Pedagogista</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF6F0',
+            sand: '#F2E8DC',
+            sandDark: '#E3D4C3',
+            terracotta: '#B4533C',
+            terracottaDark: '#8F3E2A',
+            terracottaSoft: '#F6E4DE',
+            espresso: '#2B1F1A',
+            muted: '#6E5A50',
+            bordeaux: '#7E2929',
+            bordeauxSoft: '#FBE8E8',
+            ambra: '#9A5B13',
+            ambraSoft: '#FDF0DE',
+            ochre: '#7D5A18',
+            ochreSoft: '#F9F0D8'
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #FAF6F0;
+      color: #2B1F1A;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    h1, h2, .editorial-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .line-through-done {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #1E1613 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-box {
+        border: 1px solid #D5C5B4 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-ivory text-espresso">
+
+  <header class="sticky top-0 z-30 bg-ivory/95 backdrop-blur-sm border-b border-sandDark no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-2xl sm:text-4xl font-bold text-espresso leading-tight">
+              Agenda Dott.ssa Caterina Lisca
+            </h1>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-terracottaSoft text-terracotta border border-terracotta/25">
+              Pedagogista
+            </span>
+            <span id="headerQuarterBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sand text-espresso border border-sandDark">
+              Q4
+            </span>
+          </div>
+          <p class="text-xs text-muted mt-0.5">
+            Singola €40 · Gruppo €35 (fino 31/12) / €40 (da 01/01) · Relazione €60 · Fuori sede comunale €42 · Fuori comune €50
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="syncStatusPill" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold bg-ochreSoft text-ochre border border-ochre/25">
+            <span id="syncStatusDot" class="w-2.5 h-2.5 rounded-full bg-ambra shrink-0"></span>
+            <span id="syncStatusText">Connessione...</span>
+          </div>
+          <button id="btnOpenCloudModal" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-sand hover:bg-sandDark text-espresso border border-sandDark transition active:scale-95">
+            Sync Telefono / PC
+          </button>
+          <button id="btnHeaderPullCloud" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-sand hover:bg-sandDark text-espresso border border-sandDark transition active:scale-95">
+            Scarica da Cloud
+          </button>
+          <button id="btnQuickSync" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-terracotta hover:bg-terracottaDark text-white shadow-sm transition active:scale-95">
+            Sincronizza
+          </button>
+        </div>
+      </div>
+
+      <nav class="mt-3 pt-2.5 border-t border-sandDark/70 flex items-center justify-between gap-2 overflow-x-auto">
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button type="button" data-tab="agenda" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-terracotta text-white shadow-sm whitespace-nowrap transition">
+            Agenda Giorno
+          </button>
+          <button type="button" data-tab="calendario" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand hover:bg-sandDark text-espresso whitespace-nowrap transition">
+            Calendario Completo
+          </button>
+          <button type="button" data-tab="utenti" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand hover:bg-sandDark text-espresso whitespace-nowrap transition">
+            Utenti &amp; Ore Ripetibili
+          </button>
+          <button type="button" data-tab="recuperi" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand hover:bg-sandDark text-espresso whitespace-nowrap transition inline-flex items-center gap-1.5">
+            <span>Recuperi</span>
+            <span id="activeRecoveriesBadge" class="px-1.5 py-0.5 rounded-full text-[11px] font-extrabold bg-ambraSoft text-ambra border border-ambra/25">0</span>
+          </button>
+          <button type="button" data-tab="resoconto" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand hover:bg-sandDark text-espresso whitespace-nowrap transition">
+            Resoconto
+          </button>
+        </div>
+
+        <button id="btnOpenNewAppt" type="button" class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-espresso hover:bg-espresso/90 text-ivory whitespace-nowrap transition active:scale-95">
+          + Nuova Seduta
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="max-w-7xl w-full mx-auto px-3 sm:px-6 pt-3 no-print">
+    <div id="noticeBanner" class="hidden rounded-2xl px-4 py-2.5 bg-espresso text-ivory text-xs sm:text-sm font-medium flex items-center justify-between gap-3 shadow-sm">
+      <span id="noticeText"></span>
+      <button id="btnCloseNotice" type="button" class="px-2.5 py-1 rounded-lg bg-ivory/15 hover:bg-ivory/25 text-xs font-bold shrink-0">
+        Chiudi
+      </button>
+    </div>
+  </div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 pb-16 space-y-5">
+
+    <section id="section-agenda" class="space-y-4">
+      <div class="bg-sand border border-sandDark rounded-2xl p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnGoToday" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-terracotta hover:bg-terracottaDark text-white transition active:scale-95">
+            Oggi
+          </button>
+          <input id="agendaDateInput" type="date" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-ivory border border-sandDark text-espresso focus:outline-none focus:border-terracotta" />
+          <button id="btnPrevDay" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-ivory hover:bg-terracottaSoft border border-sandDark text-espresso transition">
+            ‹ Giorno prec.
+          </button>
+          <button id="btnNextDay" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-ivory hover:bg-terracottaSoft border border-sandDark text-espresso transition">
+            Giorno succ. ›
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnGenerateWeekFromRecurring" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-ivory hover:bg-terracottaSoft border border-sandDark text-espresso transition">
+            Applica ore ripetibili settimana
+          </button>
+        </div>
+      </div>
+
+      <div id="weekMiniStrip" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2"></div>
+
+      <div id="holidayDayBanner" class="hidden rounded-2xl p-4 bg-bordeauxSoft border border-bordeaux/30 text-bordeaux flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <p id="holidayDayTitle" class="text-sm font-extrabold">Giornata festiva — Non lavorativa</p>
+          <p id="holidayDaySubtitle" class="text-xs opacity-90 mt-0.5">Le festività sono indicate come giornate di non lavoro.</p>
+        </div>
+        <button id="btnToggleCurrentDayHoliday" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-ivory text-bordeaux border border-bordeaux/30 hover:bg-bordeaux/10 transition self-start sm:self-auto">
+          Rimuovi festività
+        </button>
+      </div>
+
+      <div class="bg-ivory border border-sandDark rounded-3xl p-4 sm:p-6 shadow-xs space-y-4">
+        <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 pb-4 border-b border-sandDark">
+          <div>
+            <span id="agendaQuarterLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-terracotta">Trimestre Q4</span>
+            <h2 id="agendaDayHeading" class="text-3xl sm:text-4xl font-bold text-espresso capitalize mt-0.5">
+              Mercoledì 9 Dicembre 2026
+            </h2>
+            <p id="agendaDayStats" class="text-xs sm:text-sm text-muted mt-0.5">
+              0 prestazioni · 0 €
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnMarkWholeDayDone" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-terracotta hover:bg-terracottaDark text-white shadow-sm transition active:scale-95">
+              ✓ Tutta la giornata svolta
+            </button>
+            <button id="btnUnmarkWholeDayDone" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-sand hover:bg-sandDark text-espresso border border-sandDark transition">
+              Ripristina giornata
+            </button>
+            <button id="btnWholeDayOperatorAbsent" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-ambraSoft hover:bg-ambra/20 text-ambra border border-ambra/30 transition">
+              Assente io (recuperabile)
+            </button>
+            <button id="btnWholeDayVacation" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-bordeauxSoft hover:bg-bordeaux/15 text-bordeaux border border-bordeaux/25 transition">
+              Ferie giornata (no recupero)
+            </button>
+            <button id="btnMarkCurrentDayHoliday" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-sand hover:bg-sandDark text-espresso border border-sandDark transition">
+              Segna festività
+            </button>
+          </div>
+        </div>
+
+        <div id="daySessionsContainer" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <section id="section-calendario" class="hidden space-y-4">
+      <div class="bg-sand border border-sandDark rounded-3xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-3xl sm:text-4xl font-bold text-espresso">Calendario Completo</h2>
+            <p class="text-xs sm:text-sm text-muted mt-0.5">
+              Festività nazionali (incluse Pasqua e Pasquetta), festività aggiunte da te, ferie e sedute del mese.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnCalPrevYear" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold bg-ivory hover:bg-sandDark border border-sandDark text-espresso">« Anno</button>
+            <button id="btnCalPrevMonth" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-ivory hover:bg-sandDark border border-sandDark text-espresso">‹ Mese</button>
+            <button id="btnCalToday" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-terracotta hover:bg-terracottaDark text-white">Oggi</button>
+            <button id="btnCalNextMonth" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-ivory hover:bg-sandDark border border-sandDark text-espresso">Mese ›</button>
+            <button id="btnCalNextYear" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold bg-ivory hover:bg-sandDark border border-sandDark text-espresso">Anno »</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-sandDark/70 pt-3">
+          <h3 id="calendarMonthTitle" class="text-lg sm:text-xl font-extrabold text-espresso capitalize">Dicembre 2026</h3>
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+            <span class="px-2.5 py-1 rounded-full bg-terracottaSoft text-terracotta border border-terracotta/25">Sedute</span>
+            <span class="px-2.5 py-1 rounded-full bg-bordeauxSoft text-bordeaux border border-bordeaux/25">Festività / Ferie (Non lavorativo)</span>
+            <span class="px-2.5 py-1 rounded-full bg-ambraSoft text-ambra border border-ambra/25">Assente io</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1.5 sm:gap-2 text-center text-[11px] sm:text-xs font-extrabold text-muted">
+          <div class="py-1">LUN</div>
+          <div class="py-1">MAR</div>
+          <div class="py-1">MER</div>
+          <div class="py-1">GIO</div>
+          <div class="py-1">VEN</div>
+          <div class="py-1">SAB</div>
+          <div class="py-1">DOM</div>
+        </div>
+
+        <div id="fullCalendarGrid" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
+
+        <div class="bg-ivory border border-sandDark rounded-2xl p-4 space-y-3 mt-4">
+          <h4 class="text-sm font-extrabold text-espresso">Aggiungi festività o giornata di chiusura personalizzata</h4>
+          <form id="formAddCustomHoliday" class="flex flex-col sm:flex-row items-stretch sm:items-end gap-2.5">
+            <div class="flex-1">
+              <label for="customHolidayDate" class="block text-[11px] font-bold text-muted mb-1">Data festività</label>
+              <input id="customHolidayDate" type="date" required class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-sand border border-sandDark text-espresso" />
+            </div>
+            <div class="flex-[2]">
+              <label for="customHolidayName" class="block text-[11px] font-bold text-muted mb-1">Nome festività / chiusura</label>
+              <input id="customHolidayName" type="text" required placeholder="Es. Ponte scolastico / Chiusura studio" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-sand border border-sandDark text-espresso" />
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-terracotta hover:bg-terracottaDark text-white transition">
+              + Aggiungi festività
+            </button>
+          </form>
+
+          <div id="customHolidaysList" class="flex flex-wrap gap-2 pt-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="section-utenti" class="hidden space-y-4">
+      <div class="bg-sand border border-sandDark rounded-3xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h2 class="text-3xl sm:text-4xl font-bold text-espresso">Utenti &amp; Ore Ripetibili Settimanali</h2>
+            <p class="text-xs sm:text-sm text-muted mt-0.5">
+              Gestisci i bambini/utenti, imposta le ore ripetibili ogni settimana e applicale con un clic all'agenda.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnOpenNewUser" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-terracotta hover:bg-terracottaDark text-white shadow-sm transition">
+              + Nuovo Utente
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-ivory border border-sandDark rounded-2xl p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-extrabold text-espresso">Aggiungi seduta ripetibile ogni settimana</h3>
+            <button id="btnApplyRecurringNow" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-terracottaSoft hover:bg-terracotta text-terracotta hover:text-white border border-terracotta/30 transition">
+              Genera nella settimana selezionata
+            </button>
+          </div>
+
+          <form id="formRecurringRule" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 items-end">
+            <div class="lg:col-span-2">
+              <label for="recUserSelect" class="block text-[11px] font-bold text-muted mb-1">Utente / Bambino</label>
+              <select id="recUserSelect" required class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-sand border border-sandDark text-espresso"></select>
+            </div>
+            <div>
+              <label for="recWeekdaySelect" class="block text-[11px] font-bold text-muted mb-1">Giorno settimana</label>
+              <select id="recWeekdaySelect" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-sand border border-sandDark text-espresso">
+                <option value="1">Lunedì</option>
+                <option value="2">Martedì</option>
+                <option value="3">Mercoledì</option>
+                <option value="4">Giovedì</option>
+                <option value="5">Venerdì</option>
+                <option value="6">Sabato</option>
+              </select>
+            </div>
+            <div>
+              <label for="recTimeInput" class="block text-[11px] font-bold text-muted mb-1">Ora inizio</label>
+              <input id="recTimeInput" type="time" value="15:00" required class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-sand border border-sandDark text-espresso" />
+            </div>
+            <div>
+              <label for="recTypeSelect" class="block text-[11px] font-bold text-muted mb-1">Tipo prestazione</label>
+              <select id="recTypeSelect" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-sand border border-sandDark text-espresso">
+                <option value="singola">Singola (€40)</option>
+                <option value="gruppo">Gruppo (€35 / €40)</option>
+                <option value="relazione">Relazione (€60)</option>
+                <option value="fuori_comunale">Fuori sede com. (€42)</option>
+                <option value="fuori_comune">Fuori comune (€50)</option>
+              </select>
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-espresso hover:bg-espresso/90 text-ivory transition">
+              + Salva ripetibile
+            </button>
+          </form>
+
+          <div id="recurringRulesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-2"></div>
+        </div>
+      </div>
+
+      <div id="usersGridList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <section id="section-recuperi" class="hidden space-y-4">
+      <div class="bg-sand border border-sandDark rounded-3xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-3xl sm:text-4xl font-bold text-espresso">Recuperi Trimestrali</h2>
+            <p class="text-xs sm:text-sm text-muted mt-0.5">
+              Quando spunti "Recuperato" (o svolgi una seduta di recupero), il recupero viene scalato da quelli da fare e sbarrato.
+            </p>
+          </div>
+          <select id="filterRecoveryQuarter" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-ivory border border-sandDark text-espresso">
+            <option value="ALL">Tutti i trimestri</option>
+            <option value="Q1">Q1 (Gen – Mar)</option>
+            <option value="Q2">Q2 (Apr – Giu)</option>
+            <option value="Q3">Q3 (Lug – Set)</option>
+            <option value="Q4">Q4 (Ott – Dic)</option>
+          </select>
+        </div>
+
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-extrabold text-espresso uppercase tracking-wide">Da recuperare entro fine trimestre</h3>
+          <div id="activeRecoveriesList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <div class="bg-ivory border border-sandDark rounded-3xl p-4 sm:p-6 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-base font-extrabold text-espresso">Recuperi scalati / effettuati (sbarrati)</h3>
+          <span id="doneRecoveriesCount" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sand text-muted border border-sandDark">0</span>
+        </div>
+        <div id="doneRecoveriesList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <section id="section-resoconto" class="hidden space-y-4">
+      <div class="bg-sand border border-sandDark rounded-3xl p-4 sm:p-6 space-y-4 print-box">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <h2 class="text-3xl sm:text-4xl font-bold text-espresso">Resoconto Mensile &amp; Per Singolo Bambino</h2>
+            <p class="text-xs sm:text-sm text-muted mt-0.5">
+              Ore svolte, tipologie di prestazione, assenze (&ge;24h non addebitate / &lt;24h addebitate), recuperi, bollo €2 oltre €76 e download dedicato.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <input id="reportMonthPicker" type="month" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-ivory border border-sandDark text-espresso" />
+            <select id="reportChildFilter" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-ivory border border-sandDark text-espresso">
+              <option value="ALL">Tutti i bambini / utenti</option>
+            </select>
+            <button id="btnDownloadChildTxt" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-terracotta hover:bg-terracottaDark text-white shadow-sm transition">
+              Scarica Resoconto (.txt)
+            </button>
+            <button id="btnDownloadChildCsv" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-espresso hover:bg-espresso/90 text-ivory transition">
+              Scarica (.csv)
+            </button>
+            <button id="btnPrintReport" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-ivory hover:bg-sandDark border border-sandDark text-espresso transition">
+              Stampa / PDF
+            </button>
+          </div>
+        </div>
+
+        <div id="reportKpiGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+
+      <div id="reportChildrenBreakdown" class="space-y-4"></div>
+    </section>
+  </main>
+
+  <div id="modalSession" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/50 p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-ivory border border-sandDark rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-xl space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-sandDark pb-3">
+        <h3 id="modalSessionTitle" class="text-3xl font-bold text-espresso">Nuova Seduta</h3>
+        <button id="btnCloseSessionModal" type="button" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-sand hover:bg-sandDark text-espresso">✕</button>
+      </div>
+
+      <form id="formSession" class="space-y-3.5">
+        <input type="hidden" id="sessionEditId" />
+        <input type="hidden" id="sessionLinkedRecoveryId" />
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="sessionUserSelect" class="block text-xs font-bold text-espresso">Utente / Bambino *</label>
+            <button id="btnToggleQuickNewChild" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-terracottaSoft text-terracotta border border-terracotta/25 hover:bg-terracotta hover:text-white transition">
+              + Nuovo bambino al volo
+            </button>
+          </div>
+          <select id="sessionUserSelect" class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-sand border border-sandDark text-espresso"></select>
+          <div id="quickNewChildBox" class="hidden rounded-2xl bg-sand/80 border border-sandDark p-3 space-y-2">
+            <label for="sessionNewUserNameInput" class="block text-[11px] font-bold text-espresso">Nome e Cognome nuovo bambino / utente *</label>
+            <input id="sessionNewUserNameInput" type="text" placeholder="Es. Giulia Bianchi" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-ivory border border-sandDark text-espresso" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="sessionDateInput" class="block text-xs font-bold text-espresso mb-1">Data *</label>
+            <input id="sessionDateInput" type="date" required class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-sand border border-sandDark text-espresso" />
+          </div>
+          <div>
+            <label for="sessionTimeInput" class="block text-xs font-bold text-espresso mb-1">Ora inizio *</label>
+            <input id="sessionTimeInput" type="time" required class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-sand border border-sandDark text-espresso" />
+          </div>
+          <div>
+            <label for="sessionDurationInput" class="block text-xs font-bold text-espresso mb-1">Durata (ore)</label>
+            <input id="sessionDurationInput" type="number" step="0.25" min="0.25" max="8" value="1" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-sand border border-sandDark text-espresso" />
+            <div class="flex flex-wrap gap-1 mt-1.5">
+              <button type="button" data-preset-dur="0.75" class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-sand hover:bg-sandDark border border-sandDark text-espresso">45m (0.75)</button>
+              <button type="button" data-preset-dur="1" class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-sand hover:bg-sandDark border border-sandDark text-espresso">1h</button>
+              <button type="button" data-preset-dur="1.25" class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-terracottaSoft hover:bg-terracotta hover:text-white border border-terracotta/25 text-terracotta">1h 15m (1.25)</button>
+              <button type="button" data-preset-dur="1.5" class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-terracottaSoft hover:bg-terracotta hover:text-white border border-terracotta/25 text-terracotta">1h 30m (1.5)</button>
+              <button type="button" data-preset-dur="1.75" class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-terracottaSoft hover:bg-terracotta hover:text-white border border-terracotta/25 text-terracotta">1h 45m (1.75)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="sessionTypeSelect" class="block text-xs font-bold text-espresso mb-1">Tipo prestazione *</label>
+            <select id="sessionTypeSelect" class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-sand border border-sandDark text-espresso">
+              <option value="singola">Singola (€40)</option>
+              <option value="gruppo">Gruppo (€35 fino 31/12 · €40 da 01/01)</option>
+              <option value="relazione">Stesura relazione (€60)</option>
+              <option value="fuori_comunale">Fuori sede territorio comunale (€42)</option>
+              <option value="fuori_comune">Fuori sede fuori comune (€50)</option>
+            </select>
+          </div>
+          <div>
+            <label for="sessionPriceInput" class="block text-xs font-bold text-espresso mb-1">Importo (€)</label>
+            <input id="sessionPriceInput" type="number" step="0.5" min="0" class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-sand border border-sandDark text-espresso" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="sessionStatusSelect" class="block text-xs font-bold text-espresso mb-1">Stato / Assenza</label>
+            <select id="sessionStatusSelect" class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-sand border border-sandDark text-espresso">
+              <option value="scheduled">Programmata</option>
+              <option value="done">Svolta</option>
+              <option value="absent_ge_24">Assente utente &ge;24h (0 € · Recupero)</option>
+              <option value="absent_lt_24">Assente utente &lt;24h (Addebitata · No recupero)</option>
+              <option value="operator_absent">Assente io (0 € · Recuperabile)</option>
+              <option value="vacation">Ferie (0 € · Non recuperabile)</option>
+            </select>
+          </div>
+          <div class="flex items-end pb-1">
+            <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-ochreSoft border border-ochre/25 text-xs font-bold text-espresso cursor-pointer w-full">
+              <input id="sessionIsRecoveryInput" type="checkbox" class="accent-terracotta rounded" />
+              <span>Segna come recupero</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-sand border border-sandDark text-xs font-bold text-espresso cursor-pointer w-full">
+            <input id="sessionRepeatWeeklyInput" type="checkbox" class="accent-terracotta rounded" />
+            <span>Ripeti ogni settimana (saltando festività)</span>
+          </label>
+
+          <div id="deleteRepeatWeeklyBox" class="hidden">
+            <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-bordeauxSoft/70 border border-bordeaux/25 text-xs font-bold text-bordeaux cursor-pointer w-full">
+              <input id="sessionDeleteRepeatWeeklyInput" type="checkbox" class="accent-bordeaux rounded" />
+              <span>Ripeti ogni settimana all'eliminazione (elimina anche nelle settimane successive)</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label for="sessionNotesInput" class="block text-xs font-bold text-espresso mb-1">Note</label>
+          <input id="sessionNotesInput" type="text" placeholder="Es. Sostituzione slot, osservazioni..." class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-sand border border-sandDark text-espresso" />
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-sandDark">
+          <button id="btnDeleteSession" type="button" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-bordeauxSoft text-bordeaux border border-bordeaux/25">
+            Elimina
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button id="btnCancelSessionModal" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-sand hover:bg-sandDark text-espresso">Annulla</button>
+            <button type="submit" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-terracotta hover:bg-terracottaDark text-white shadow-sm">
+              Salva
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalSubstitute" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/50 p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-ivory border border-sandDark rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-xl space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-sandDark pb-3">
+        <h3 class="text-2xl sm:text-3xl font-bold text-espresso">Sostituisci con altro utente</h3>
+        <button id="btnCloseSubstituteModal" type="button" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-sand hover:bg-sandDark text-espresso">✕</button>
+      </div>
+      <p id="substituteSlotInfo" class="text-xs text-muted bg-sand p-3 rounded-xl border border-sandDark"></p>
+      <form id="formSubstitute" class="space-y-3.5">
+        <input type="hidden" id="subSourceSessionId" />
+        <div>
+          <label for="subTargetUserSelect" class="block text-xs font-bold text-espresso mb-1">Seleziona utente subentrante *</label>
+          <select id="subTargetUserSelect" required class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-sand border border-sandDark text-espresso"></select>
+        </div>
+        <div>
+          <label for="subTypeSelect" class="block text-xs font-bold text-espresso mb-1">Tipo prestazione</label>
+          <select id="subTypeSelect" class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-sand border border-sandDark text-espresso">
+            <option value="singola">Singola (€40)</option>
+            <option value="gruppo">Gruppo (€35 fino 31/12 · €40 da 01/01)</option>
+            <option value="relazione">Stesura relazione (€60)</option>
+            <option value="fuori_comunale">Fuori sede territorio comunale (€42)</option>
+            <option value="fuori_comune">Fuori sede fuori comune (€50)</option>
+          </select>
+        </div>
+        <div>
+          <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-ochreSoft border border-ochre/25 text-xs font-bold text-espresso cursor-pointer w-full">
+            <input id="subIsRecoveryInput" type="checkbox" class="accent-terracotta rounded" />
+            <span>È un recupero</span>
+          </label>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="btnCancelSubstituteModal" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-sand hover:bg-sandDark text-espresso">Annulla</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-terracotta hover:bg-terracottaDark text-white">
+            Inserisci sostituto
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalUser" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/50 p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-ivory border border-sandDark rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-xl space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-sandDark pb-3">
+        <h3 id="modalUserTitle" class="text-3xl font-bold text-espresso">Nuovo Utente</h3>
+        <button id="btnCloseUserModal" type="button" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-sand hover:bg-sandDark text-espresso">✕</button>
+      </div>
+      <form id="formUser" class="space-y-3.5">
+        <input type="hidden" id="userEditId" />
+        <div>
+          <label for="userNameInput" class="block text-xs font-bold text-espresso mb-1">Nome e Cognome (Bambino / Utente) *</label>
+          <input id="userNameInput" type="text" required placeholder="Es. Marco Rossi" class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-sand border border-sandDark text-espresso" />
+        </div>
+        <div>
+          <label for="userDefaultTypeSelect" class="block text-xs font-bold text-espresso mb-1">Prestazione predefinita</label>
+          <select id="userDefaultTypeSelect" class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-sand border border-sandDark text-espresso">
+            <option value="singola">Singola (€40)</option>
+            <option value="gruppo">Gruppo (€35 fino 31/12 · €40 da 01/01)</option>
+            <option value="relazione">Stesura relazione (€60)</option>
+            <option value="fuori_comunale">Fuori sede territorio comunale (€42)</option>
+            <option value="fuori_comune">Fuori sede fuori comune (€50)</option>
+          </select>
+        </div>
+        <div>
+          <label for="userNotesInput" class="block text-xs font-bold text-espresso mb-1">Note / Contatti</label>
+          <input id="userNotesInput" type="text" placeholder="Es. Scuola primaria, genitore..." class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-sand border border-sandDark text-espresso" />
+        </div>
+        <div class="flex items-center justify-between pt-3 border-t border-sandDark">
+          <button id="btnDeleteUser" type="button" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-bordeauxSoft text-bordeaux border border-bordeaux/25">
+            Elimina
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button id="btnCancelUserModal" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-sand hover:bg-sandDark text-espresso">Annulla</button>
+            <button type="submit" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-terracotta hover:bg-terracottaDark text-white">
+              Salva utente
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalCloud" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/50 p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-ivory border border-sandDark rounded-3xl max-w-xl w-full p-5 sm:p-6 shadow-xl space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-sandDark pb-3">
+        <h3 class="text-3xl font-bold text-espresso">Sincronizzazione Telefono &amp; PC</h3>
+        <button id="btnCloseCloudModal" type="button" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-sand hover:bg-sandDark text-espresso">✕</button>
+      </div>
+
+      <p class="text-xs text-muted leading-relaxed">
+        L'agenda è già configurata con il tuo <strong>Firebase Realtime Database</strong>. Verifica che su PC e iPhone siano presenti gli stessi due valori qui sotto e premi <strong>Salva &amp; Sincronizza</strong>.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="cloudRoomCodeInput" class="block text-xs font-bold text-espresso mb-1">Codice percorso / spazio dati</label>
+          <input id="cloudRoomCodeInput" type="text" placeholder="caterina_lisca_agenda" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-sand border border-sandDark text-espresso" />
+        </div>
+        <div>
+          <label for="cloudDatabaseUrlInput" class="block text-xs font-bold text-espresso mb-1">Firebase Database URL</label>
+          <input id="cloudDatabaseUrlInput" type="url" placeholder="https://agenda-caterina-lisca-default-rtdb.europe-west1.firebasedatabase.app" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-sand border border-sandDark text-espresso" />
+        </div>
+      </div>
+
+      <div>
+        <label for="cloudApiKeyInput" class="block text-xs font-bold text-espresso mb-1">Firebase API Key (opzionale)</label>
+        <input id="cloudApiKeyInput" type="text" placeholder="Lascia vuoto se il database usa regole pubbliche" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-sand border border-sandDark text-espresso" />
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-sandDark">
+        <button id="btnExportBackupJson" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-sand hover:bg-sandDark border border-sandDark text-espresso">
+          Esporta JSON
+        </button>
+        <label class="px-3.5 py-2 rounded-xl text-xs font-bold bg-sand hover:bg-sandDark border border-sandDark text-espresso cursor-pointer">
+          <span>Importa JSON</span>
+          <input id="inputBackupJson" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+        <div class="flex items-center gap-2 ml-auto">
+          <button id="btnPullCloudOnly" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-sand hover:bg-sandDark border border-sandDark text-espresso">
+            Scarica dal Cloud
+          </button>
+          <button id="btnSaveCloudSettings" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-terracotta hover:bg-terracottaDark text-white">
+            Salva &amp; Sincronizza
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY_STATE = 'agenda_lisca_pedagogista_v1';
+    const STORAGE_KEY_CLOUD = 'agenda_lisca_cloud_cfg_v1';
+
+    const DEFAULT_FIREBASE_URL = 'https://agenda-caterina-lisca-default-rtdb.europe-west1.firebasedatabase.app';
+    const DEFAULT_ROOM_CODE = 'caterina_lisca_agenda';
+
+    const SERVICE_LABELS = {
+      singola: 'Seduta singola',
+      gruppo: 'Seduta di gruppo',
+      relazione: 'Stesura relazione',
+      fuori_comunale: 'Fuori sede territorio comunale',
+      fuori_comune: 'Fuori sede fuori comune'
+    };
+
+    const STATUS_LABELS = {
+      scheduled: 'Programmata',
+      done: 'Svolta',
+      absent_ge_24: 'Assente utente ≥24h (0 € · Recupero)',
+      absent_lt_24: 'Assente utente <24h (Addebitata · No recupero)',
+      operator_absent: 'Assente io (0 € · Recuperabile)',
+      vacation: 'Ferie (0 € · Non recuperabile)'
+    };
+
+    const WEEKDAY_NAMES_IT = [
+      'Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'
+    ];
+
+    function compareUsersAlphabetically(a, b) {
+      return String(a?.name || '').trim().localeCompare(String(b?.name || '').trim(), 'it', {
+        sensitivity: 'base'
+      });
+    }
+
+    function getSortedUsers(usersList = app.state.users) {
+      return [...(Array.isArray(usersList) ? usersList : [])].sort(compareUsersAlphabetically);
+    }
+
+    function sortUsersInState() {
+      if (Array.isArray(app.state.users)) {
+        app.state.users.sort(compareUsersAlphabetically);
+      }
+    }
+
+    function toIsoDate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseIsoDate(isoStr) {
+      if (!isoStr || typeof isoStr !== 'string') return new Date();
+      const parts = isoStr.split('-').map(Number);
+      if (parts.length !== 3 || parts.some(Number.isNaN)) return new Date();
+      return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0);
+    }
+
+    function formatItalianDate(isoStr) {
+      const dt = parseIsoDate(isoStr);
+      return dt.toLocaleDateString('it-IT', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    function formatShortDate(isoStr) {
+      const dt = parseIsoDate(isoStr);
+      return dt.toLocaleDateString('it-IT', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      });
+    }
+
+    function getRateForService(serviceType, isoDate) {
+      switch (serviceType) {
+        case 'gruppo': {
+          return isoDate && isoDate >= '2027-01-01' ? 40 : 35;
+        }
+        case 'relazione':
+          return 60;
+        case 'fuori_comunale':
+          return 42;
+        case 'fuori_comune':
+          return 50;
+        case 'singola':
+        default:
+          return 40;
+      }
+    }
+
+    function getQuarterInfo(isoDate) {
+      const dt = parseIsoDate(isoDate);
+      const y = dt.getFullYear();
+      const m = dt.getMonth() + 1;
+      if (m <= 3) return { code: 'Q1', label: `Q1 (Gen–Mar ${y})`, deadline: `${y}-03-31` };
+      if (m <= 6) return { code: 'Q2', label: `Q2 (Apr–Giu ${y})`, deadline: `${y}-06-30` };
+      if (m <= 9) return { code: 'Q3', label: `Q3 (Lug–Set ${y})`, deadline: `${y}-09-30` };
+      return { code: 'Q4', label: `Q4 (Ott–Dic ${y})`, deadline: `${y}-12-31` };
+    }
+
+    function getEasterSunday(year) {
+      const a = year % 19;
+      const b = Math.floor(year / 100);
+      const c = year % 100;
+      const d = Math.floor(b / 4);
+      const e = b % 4;
+      const f = Math.floor((b + 8) / 25);
+      const g = Math.floor((b - f + 1) / 3);
+      const h = (19 * a + b - d - g + 15) % 30;
+      const i = Math.floor(c / 4);
+      const k = c % 4;
+      const l = (32 + 2 * e + 2 * i - h - k) % 7;
+      const m = Math.floor((a + 11 * h + 22 * l) / 451);
+      const month = Math.floor((h + l - 7 * m + 114) / 31);
+      const day = ((h + l - 7 * m + 114) % 31) + 1;
+      return new Date(year, month - 1, day, 12, 0, 0);
+    }
+
+    function getHolidaysMapForYear(year, customHolidays = []) {
+      const map = new Map();
+      const nationalFixed = [
+        { mmdd: '01-01', name: 'Capodanno', builtin: true },
+        { mmdd: '01-06', name: 'Epifania', builtin: true },
+        { mmdd: '04-25', name: 'Festa della Liberazione', builtin: true },
+        { mmdd: '05-01', name: 'Festa dei Lavoratori', builtin: true },
+        { mmdd: '06-02', name: 'Festa della Repubblica', builtin: true },
+        { mmdd: '08-15', name: 'Ferragosto', builtin: true },
+        { mmdd: '11-01', name: 'Tutti i Santi', builtin: true },
+        { mmdd: '12-08', name: 'Immacolata Concezione', builtin: true },
+        { mmdd: '12-25', name: 'Natale', builtin: true },
+        { mmdd: '12-26', name: 'Santo Stefano', builtin: true }
+      ];
+
+      nationalFixed.forEach((item) => {
+        map.set(`${year}-${item.mmdd}`, {
+          date: `${year}-${item.mmdd}`,
+          name: item.name,
+          builtin: true
+        });
+      });
+
+      const easter = getEasterSunday(year);
+      const easterMonday = new Date(year, easter.getMonth(), easter.getDate() + 1, 12, 0, 0);
+      map.set(toIsoDate(easter), { date: toIsoDate(easter), name: 'Pasqua', builtin: true });
+      map.set(toIsoDate(easterMonday), { date: toIsoDate(easterMonday), name: 'Pasquetta', builtin: true });
+
+      (Array.isArray(customHolidays) ? customHolidays : []).forEach((ch) => {
+        if (ch && ch.date) {
+          map.set(ch.date, {
+            date: ch.date,
+            name: ch.name || 'Festività / Chiusura',
+            builtin: false
+          });
+        }
+      });
+
+      return map;
+    }
+
+    function getHolidayForDate(isoDate, customHolidays = []) {
+      if (!isoDate) return null;
+      const year = Number(isoDate.slice(0, 4));
+      if (!year) return null;
+      return getHolidaysMapForYear(year, customHolidays).get(isoDate) || null;
+    }
+
+    function createInitialState() {
+      const todayIso = toIsoDate(new Date());
+      return {
+        updatedAt: 1,
+        isSeedPlaceholder: true,
+        users: [
+          {
+            id: 'usr_esempio_1',
+            name: 'Sofia Conti (Esempio)',
+            defaultType: 'singola',
+            notes: 'Utente di esempio — Seduta singola pedagogica'
+          },
+          {
+            id: 'usr_esempio_2',
+            name: 'Lorenzo Ferri (Esempio)',
+            defaultType: 'gruppo',
+            notes: 'Laboratorio di gruppo'
+          }
+        ].sort(compareUsersAlphabetically),
+        recurringRules: [
+          {
+            id: 'rec_1',
+            userId: 'usr_esempio_1',
+            weekday: 3,
+            time: '15:30',
+            duration: 1,
+            serviceType: 'singola',
+            notes: 'Seduta settimanale ricorrente'
+          }
+        ],
+        appointments: [
+          {
+            id: 'appt_sample_1',
+            userId: 'usr_esempio_1',
+            date: todayIso,
+            time: '15:30',
+            duration: 1,
+            serviceType: 'singola',
+            price: getRateForService('singola', todayIso),
+            status: 'scheduled',
+            isRecovery: false,
+            recoveryId: '',
+            notes: 'Seduta di esempio pronta per essere spuntata o annullata'
+          }
+        ],
+        recoveries: [],
+        customHolidays: []
+      };
+    }
+
+    function normalizeStateObject(rawObj) {
+      const users = Array.isArray(rawObj?.users) ? [...rawObj.users].sort(compareUsersAlphabetically) : [];
+      return {
+        updatedAt: Number(rawObj?.updatedAt) || Date.now(),
+        isSeedPlaceholder: Boolean(rawObj?.isSeedPlaceholder),
+        users,
+        recurringRules: Array.isArray(rawObj?.recurringRules) ? rawObj.recurringRules : [],
+        appointments: Array.isArray(rawObj?.appointments) ? rawObj.appointments : [],
+        recoveries: Array.isArray(rawObj?.recoveries) ? rawObj.recoveries : [],
+        customHolidays: Array.isArray(rawObj?.customHolidays) ? rawObj.customHolidays : []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_STATE);
+        if (!raw) return createInitialState();
+        return normalizeStateObject(JSON.parse(raw));
+      } catch (err) {
+        console.warn('Ripristino stato locale iniziale:', err);
+        return createInitialState();
+      }
+    }
+
+    function loadCloudConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_CLOUD);
+        if (!raw) {
+          return {
+            roomCode: DEFAULT_ROOM_CODE,
+            databaseUrl: DEFAULT_FIREBASE_URL,
+            apiKey: ''
+          };
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          roomCode: (parsed.roomCode || DEFAULT_ROOM_CODE).replace(/[^a-zA-Z0-9_-]/g, '_'),
+          databaseUrl: (parsed.databaseUrl || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, ''),
+          apiKey: (parsed.apiKey || '').trim()
+        };
+      } catch (_) {
+        return {
+          roomCode: DEFAULT_ROOM_CODE,
+          databaseUrl: DEFAULT_FIREBASE_URL,
+          apiKey: ''
+        };
+      }
+    }
+
+    const app = {
+      state: loadState(),
+      cloudCfg: loadCloudConfig(),
+      selectedDate: toIsoDate(new Date()),
+      calendarDate: new Date(new Date().getFullYear(), new Date().getMonth(), 1, 12, 0, 0),
+      activeTab: 'agenda',
+      isSyncing: false
+    };
+
+    const broadcastChannel = typeof BroadcastChannel !== 'undefined'
+      ? new BroadcastChannel('agenda_caterina_lisca_sync_v1')
+      : null;
+
+    function showNotice(msg) {
+      const banner = document.getElementById('noticeBanner');
+      const textEl = document.getElementById('noticeText');
+      if (!banner || !textEl) return;
+      textEl.textContent = msg;
+      banner.classList.remove('hidden');
+    }
+
+    function hideNotice() {
+      const banner = document.getElementById('noticeBanner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function updateSyncBadge(mode, label) {
+      const pill = document.getElementById('syncStatusPill');
+      const dot = document.getElementById('syncStatusDot');
+      const txt = document.getElementById('syncStatusText');
+      if (!pill || !dot || !txt) return;
+
+      txt.textContent = label;
+      if (mode === 'ok') {
+        pill.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold bg-terracottaSoft text-terracotta border border-terracotta/30';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-terracotta shrink-0';
+      } else if (mode === 'warn') {
+        pill.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold bg-bordeauxSoft text-bordeaux border border-bordeaux/30';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-bordeaux shrink-0';
+      } else {
+        pill.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold bg-ochreSoft text-ochre border border-ochre/25';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-ambra shrink-0';
+      }
+    }
+
+    function getFirebaseEndpoint() {
+      const dbUrl = (app.cloudCfg.databaseUrl || '').trim().replace(/\/+$/, '');
+      const room = (app.cloudCfg.roomCode || DEFAULT_ROOM_CODE).replace(/[^a-zA-Z0-9_-]/g, '_');
+      const apiKey = (app.cloudCfg.apiKey || '').trim();
+      if (!dbUrl) return '';
+      const authParam = apiKey ? `?auth=${encodeURIComponent(apiKey)}` : '';
+      return `${dbUrl}/agende/${encodeURIComponent(room)}.json${authParam}`;
+    }
+
+    async function syncWithCloud(pushOnly = false) {
+      if (app.isSyncing) return;
+      const endpoint = getFirebaseEndpoint();
+      const room = app.cloudCfg.roomCode || DEFAULT_ROOM_CODE;
+
+      if (!endpoint) {
+        updateSyncBadge('local', `Locale salvato (${room})`);
+        return;
+      }
+
+      app.isSyncing = true;
+      updateSyncBadge('local', 'Sincronizzazione in corso...');
+
+      try {
+        const resGet = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
+        if (!resGet.ok) {
+          throw new Error(`Lettura HTTP ${resGet.status}`);
+        }
+        const remote = await resGet.json();
+        const localTs = Number(app.state.updatedAt) || 0;
+        const remoteTs = remote && typeof remote === 'object' ? (Number(remote.updatedAt) || 0) : 0;
+
+        const hasRemoteData = remote && typeof remote === 'object' && (
+          Array.isArray(remote.users) || Array.isArray(remote.appointments)
+        );
+
+        if (!pushOnly && hasRemoteData && (app.state.isSeedPlaceholder || remoteTs > localTs)) {
+          app.state = normalizeStateObject(remote);
+          app.state.isSeedPlaceholder = false;
+          localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(app.state));
+          renderAll();
+          updateSyncBadge('ok', `Sincronizzato · ${room}`);
+          return;
+        }
+
+        if (pushOnly || !hasRemoteData) {
+          sortUsersInState();
+          app.state.updatedAt = Date.now();
+          app.state.isSeedPlaceholder = false;
+          localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(app.state));
+
+          const payloadToSend = {
+            ...app.state,
+            isSeedPlaceholder: false
+          };
+
+          const resPut = await fetch(endpoint, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payloadToSend)
+          });
+          if (!resPut.ok) {
+            throw new Error(`Scrittura HTTP ${resPut.status}`);
+          }
+          if (broadcastChannel) {
+            broadcastChannel.postMessage({ type: 'state_updated', updatedAt: app.state.updatedAt });
+          }
+        }
+
+        updateSyncBadge('ok', `Sincronizzato · ${room}`);
+      } catch (err) {
+        updateSyncBadge('warn', 'Errore Sync Cloud · Locale attivo');
+        showNotice(`Errore sincronizzazione Firebase (${err.message}).`);
+      } finally {
+        app.isSyncing = false;
+      }
+    }
+
+    async function pullOnlyFromCloud() {
+      if (app.isSyncing) return;
+      const endpoint = getFirebaseEndpoint();
+      const room = app.cloudCfg.roomCode || DEFAULT_ROOM_CODE;
+      if (!endpoint) return;
+
+      app.isSyncing = true;
+      try {
+        updateSyncBadge('local', 'Scaricamento dal Cloud...');
+        const resGet = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
+        if (!resGet.ok) throw new Error(`HTTP ${resGet.status}`);
+        const remote = await resGet.json();
+        if (remote && typeof remote === 'object' && (Array.isArray(remote.users) || Array.isArray(remote.appointments))) {
+          app.state = normalizeStateObject(remote);
+          app.state.isSeedPlaceholder = false;
+          localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(app.state));
+          renderAll();
+          updateSyncBadge('ok', `Aggiornato dal Cloud · ${room}`);
+          showNotice('Dati scaricati e allineati da Firebase.');
+        } else {
+          showNotice('Nessun dato presente su Firebase per questo percorso.');
+          updateSyncBadge('local', `Cloud vuoto · ${room}`);
+        }
+      } catch (err) {
+        updateSyncBadge('warn', 'Errore download Cloud');
+        showNotice(`Impossibile scaricare da Firebase (${err.message}).`);
+      } finally {
+        app.isSyncing = false;
+      }
+    }
+
+    function saveLocalOnly() {
+      sortUsersInState();
+      app.state.updatedAt = Date.now();
+      app.state.isSeedPlaceholder = false;
+      try {
+        localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(app.state));
+        if (broadcastChannel) {
+          broadcastChannel.postMessage({ type: 'state_updated', updatedAt: app.state.updatedAt });
+        }
+      } catch (_) {}
+    }
+
+    function persistState(shouldPushCloud = true) {
+      saveLocalOnly();
+      renderAll();
+      if (shouldPushCloud && getFirebaseEndpoint()) {
+        syncWithCloud(true);
+      }
+    }
+
+    function getUserById(userId) {
+      return app.state.users.find((u) => u.id === userId) || {
+        id: userId,
+        name: 'Utente non specificato',
+        defaultType: 'singola',
+        notes: ''
+      };
+    }
+
+    function scaleRecoveryWhenSessionDone(appt) {
+      if (!appt || !appt.isRecovery || appt.status !== 'done') return false;
+      if (appt.scaledRecoveryId) return false;
+
+      const qCode = getQuarterInfo(appt.date).code;
+      const candidate = app.state.recoveries.find(
+        (r) => !r.recovered && r.userId === appt.userId && r.quarter === qCode
+      ) || app.state.recoveries.find(
+        (r) => !r.recovered && r.userId === appt.userId
+      );
+
+      if (!candidate) return false;
+
+      candidate.recovered = true;
+      candidate.recoveredAt = appt.date || toIsoDate(new Date());
+      candidate.usedAppointmentId = appt.id;
+      appt.scaledRecoveryId = candidate.id;
+      return true;
+    }
+
+    function generateWeeklySeriesFromRule(rule, startIsoDate, weeksCount = 104, includeStartWeek = false) {
+      if (!rule || !startIsoDate) return { created: 0, skippedHolidays: 0 };
+      const startDt = parseIsoDate(startIsoDate);
+      const endLimitIso = `${startDt.getFullYear() + 1}-12-31`;
+      let created = 0;
+      let skippedHolidays = 0;
+      const startOffset = includeStartWeek ? 0 : 1;
+
+      for (let w = startOffset; w < weeksCount; w++) {
+        const nextDt = new Date(startDt.getFullYear(), startDt.getMonth(), startDt.getDate() + (w * 7), 12, 0, 0);
+        const nextIso = toIsoDate(nextDt);
+        if (nextIso > endLimitIso) break;
+
+        if (getHolidayForDate(nextIso, app.state.customHolidays)) {
+          skippedHolidays += 1;
+          continue;
+        }
+
+        const duplicate = app.state.appointments.some(
+          (a) => a.date === nextIso && a.time === rule.time && a.userId === rule.userId
+        );
+        if (duplicate) continue;
+
+        const dur = Number(rule.duration) || 1;
+        const svc = rule.serviceType || 'singola';
+        app.state.appointments.push({
+          id: `appt_${Date.now()}_${w}_${Math.random().toString(36).slice(2, 6)}`,
+          userId: rule.userId,
+          date: nextIso,
+          time: rule.time,
+          duration: dur,
+          serviceType: svc,
+          price: Math.round(getRateForService(svc, nextIso) * dur * 100) / 100,
+          status: 'scheduled',
+          isRecovery: false,
+          recoveryId: '',
+          notes: rule.notes || 'Serie settimanale ripetibile'
+        });
+        created += 1;
+      }
+
+      return { created, skippedHolidays };
+    }
+
+    function deleteWeeklySeriesFromAppointment(appt, weeksCount = 104) {
+      if (!appt || !appt.date) return 0;
+      const startDt = parseIsoDate(appt.date);
+      const endLimitIso = `${startDt.getFullYear() + 1}-12-31`;
+      const targetDates = new Set();
+
+      for (let w = 0; w < weeksCount; w++) {
+        const dt = new Date(startDt.getFullYear(), startDt.getMonth(), startDt.getDate() + (w * 7), 12, 0, 0);
+        const iso = toIsoDate(dt);
+        if (iso > endLimitIso) break;
+        targetDates.add(iso);
+      }
+
+      const matchingAppts = app.state.appointments.filter(
+        (a) => a.id === appt.id || (a.userId === appt.userId && a.time === appt.time && targetDates.has(a.date))
+      );
+
+      const removedIds = new Set(matchingAppts.map((a) => a.id));
+      app.state.appointments = app.state.appointments.filter((a) => !removedIds.has(a.id));
+      app.state.recoveries = app.state.recoveries.filter((r) => !removedIds.has(r.sourceAppointmentId));
+      return matchingAppts.length;
+    }
+
+    function reconcileRecoveryForAppointment(appt) {
+      const needsRecovery = appt.status === 'absent_ge_24' || appt.status === 'operator_absent';
+      const existingIndex = app.state.recoveries.findIndex((r) => r.sourceAppointmentId === appt.id);
+
+      if (!needsRecovery) {
+        if (existingIndex !== -1) {
+          app.state.recoveries.splice(existingIndex, 1);
+        }
+        appt.recoveryId = '';
+        return;
+      }
+
+      const qInfo = getQuarterInfo(appt.date);
+      const reasonText = appt.status === 'operator_absent'
+        ? 'Assente io (recuperabile entro fine trimestre)'
+        : 'Assenza utente ≥24h (non addebitata · recuperabile entro fine trimestre)';
+
+      if (existingIndex !== -1) {
+        const rec = app.state.recoveries[existingIndex];
+        rec.userId = appt.userId;
+        rec.originalDate = appt.date;
+        rec.originalTime = appt.time;
+        rec.duration = appt.duration || 1;
+        rec.serviceType = appt.serviceType;
+        rec.quarter = qInfo.code;
+        rec.quarterLabel = qInfo.label;
+        rec.deadline = qInfo.deadline;
+        rec.reason = reasonText;
+        appt.recoveryId = rec.id;
+      } else {
+        const recId = `rec_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        app.state.recoveries.push({
+          id: recId,
+          sourceAppointmentId: appt.id,
+          userId: appt.userId,
+          originalDate: appt.date,
+          originalTime: appt.time,
+          duration: appt.duration || 1,
+          serviceType: appt.serviceType,
+          quarter: qInfo.code,
+          quarterLabel: qInfo.label,
+          deadline: qInfo.deadline,
+          reason: reasonText,
+          recovered: false,
+          recoveredAt: ''
+        });
+        appt.recoveryId = recId;
+      }
+    }
+
+    function setAppointmentStatus(apptId, newStatus) {
+      const appt = app.state.appointments.find((a) => a.id === apptId);
+      if (!appt) return;
+      appt.status = newStatus;
+      const durMult = Number(appt.duration) || 1;
+      if (newStatus === 'absent_lt_24') {
+        appt.price = Math.round(getRateForService(appt.serviceType, appt.date) * durMult * 100) / 100;
+      } else if (newStatus === 'absent_ge_24' || newStatus === 'operator_absent' || newStatus === 'vacation') {
+        appt.price = 0;
+      } else if (newStatus === 'done' || newStatus === 'scheduled') {
+        appt.price = Math.round(getRateForService(appt.serviceType, appt.date) * durMult * 100) / 100;
+      }
+      reconcileRecoveryForAppointment(appt);
+      const scaled = scaleRecoveryWhenSessionDone(appt);
+      persistState(true);
+      if (scaled) {
+        showNotice(`Seduta svolta: recupero scalato automaticamente per ${getUserById(appt.userId).name}.`);
+      }
+    }
+
+    function markWholeDayDone() {
+      const dayAppts = app.state.appointments.filter((a) => a.date === app.selectedDate);
+      if (dayAppts.length === 0) {
+        showNotice('Nessuna seduta presente nella giornata selezionata.');
+        return;
+      }
+      let scaledCount = 0;
+      dayAppts.forEach((a) => {
+        const durMult = Number(a.duration) || 1;
+        a.status = 'done';
+        a.price = Math.round(getRateForService(a.serviceType, a.date) * durMult * 100) / 100;
+        reconcileRecoveryForAppointment(a);
+        if (scaleRecoveryWhenSessionDone(a)) scaledCount += 1;
+      });
+      persistState(true);
+      showNotice(`Tutta la giornata del ${formatShortDate(app.selectedDate)} segnata come svolta${scaledCount > 0 ? ` · ${scaledCount} recupero/i scalato/i` : ''}.`);
+    }
+
+    function unmarkWholeDayDone() {
+      const dayAppts = app.state.appointments.filter((a) => a.date === app.selectedDate && a.status === 'done');
+      if (dayAppts.length === 0) {
+        showNotice('Non ci sono sedute segnate come svolte da ripristinare in questa data.');
+        return;
+      }
+      dayAppts.forEach((a) => {
+        const durMult = Number(a.duration) || 1;
+        a.status = 'scheduled';
+        a.price = Math.round(getRateForService(a.serviceType, a.date) * durMult * 100) / 100;
+      });
+      persistState(true);
+      showNotice(`Sedute svolte del ${formatShortDate(app.selectedDate)} ripristinate a programmate.`);
+    }
+
+    function applyWholeDayAbsence(mode) {
+      const isOperatorAbsent = mode === 'operator_absent';
+      const label = isOperatorAbsent ? 'Assente io (recuperabile)' : 'Ferie (non recuperabile)';
+      const existing = app.state.appointments.filter((a) => a.date === app.selectedDate);
+      const sortedUsers = getSortedUsers();
+
+      if (existing.length > 0) {
+        existing.forEach((a) => {
+          a.status = mode;
+          a.price = 0;
+          reconcileRecoveryForAppointment(a);
+        });
+      } else if (sortedUsers.length > 0) {
+        const firstUser = sortedUsers[0];
+        const newAppt = {
+          id: `appt_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          userId: firstUser.id,
+          date: app.selectedDate,
+          time: '09:00',
+          duration: 1,
+          serviceType: firstUser.defaultType || 'singola',
+          price: 0,
+          status: mode,
+          isRecovery: false,
+          recoveryId: '',
+          notes: label
+        };
+        app.state.appointments.push(newAppt);
+        reconcileRecoveryForAppointment(newAppt);
+      }
+
+      persistState(true);
+      showNotice(`${label} impostato per il ${formatShortDate(app.selectedDate)}.`);
+    }
+
+    function toggleDayHoliday(isoDate, customName = '') {
+      const existingHoliday = getHolidayForDate(isoDate, app.state.customHolidays);
+      if (existingHoliday && !existingHoliday.builtin) {
+        app.state.customHolidays = app.state.customHolidays.filter((h) => h.date !== isoDate);
+        persistState(true);
+        showNotice(`Festività rimossa per il ${formatShortDate(isoDate)}.`);
+        return;
+      }
+      if (existingHoliday && existingHoliday.builtin) {
+        showNotice(`${existingHoliday.name} è una festività automatica (giornata di non lavoro).`);
+        return;
+      }
+      const name = customName.trim() || `Giornata festiva (${formatShortDate(isoDate)})`;
+      app.state.customHolidays.push({ date: isoDate, name });
+      persistState(true);
+      showNotice(`Giornata segnata come festività: ${name}.`);
+    }
+
+    function applyRecurringRulesToWeek(targetIsoDate) {
+      const refDate = parseIsoDate(targetIsoDate);
+      const dayOfWeek = refDate.getDay();
+      const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+      const monday = new Date(refDate.getFullYear(), refDate.getMonth(), refDate.getDate() + diffToMonday, 12, 0, 0);
+
+      let addedCount = 0;
+      let skippedHolidayCount = 0;
+
+      app.state.recurringRules.forEach((rule) => {
+        const offsetFromMonday = rule.weekday === 0 ? 6 : rule.weekday - 1;
+        const slotDate = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + offsetFromMonday, 12, 0, 0);
+        const slotIso = toIsoDate(slotDate);
+
+        if (getHolidayForDate(slotIso, app.state.customHolidays)) {
+          skippedHolidayCount += 1;
+          return;
+        }
+
+        const alreadyExists = app.state.appointments.some(
+          (a) => a.date === slotIso && a.time === rule.time && a.userId === rule.userId
+        );
+        if (!alreadyExists) {
+          const durMult = Number(rule.duration) || 1;
+          app.state.appointments.push({
+            id: `appt_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+            userId: rule.userId,
+            date: slotIso,
+            time: rule.time,
+            duration: durMult,
+            serviceType: rule.serviceType || 'singola',
+            price: Math.round(getRateForService(rule.serviceType || 'singola', slotIso) * durMult * 100) / 100,
+            status: 'scheduled',
+            isRecovery: false,
+            recoveryId: '',
+            notes: rule.notes || 'Da seduta settimanale ripetibile'
+          });
+          addedCount += 1;
+        }
+      });
+
+      persistState(true);
+      const msg = addedCount > 0
+        ? `Aggiunte ${addedCount} sedute ripetibili nella settimana${skippedHolidayCount > 0 ? ` (${skippedHolidayCount} saltate per festività)` : ''}.`
+        : 'Nessuna nuova seduta da aggiungere nella settimana (già presenti o giorno festivo).';
+      showNotice(msg);
+    }
+
+    function switchTab(tabName) {
+      app.activeTab = tabName;
+      const sections = {
+        agenda: 'section-agenda',
+        calendario: 'section-calendario',
+        utenti: 'section-utenti',
+        recuperi: 'section-recuperi',
+        resoconto: 'section-resoconto'
+      };
+
+      Object.entries(sections).forEach(([key, secId]) => {
+        const el = document.getElementById(secId);
+        if (el) el.classList.toggle('hidden', key !== tabName);
+      });
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-tab') === tabName;
+        btn.className = isCurrent
+          ? 'tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-terracotta text-white shadow-sm whitespace-nowrap transition'
+          : 'tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sand hover:bg-sandDark text-espresso whitespace-nowrap transition';
+      });
+
+      renderAll();
+    }
+
+    function renderHeaderBadges() {
+      const q = getQuarterInfo(app.selectedDate);
+      const qBadge = document.getElementById('headerQuarterBadge');
+      if (qBadge) qBadge.textContent = q.code;
+
+      const activeRecs = app.state.recoveries.filter((r) => !r.recovered).length;
+      const recBadge = document.getElementById('activeRecoveriesBadge');
+      if (recBadge) recBadge.textContent = String(activeRecs);
+    }
+
+    function renderAgendaView() {
+      const iso = app.selectedDate;
+      const dateInput = document.getElementById('agendaDateInput');
+      if (dateInput && dateInput.value !== iso) dateInput.value = iso;
+
+      const qInfo = getQuarterInfo(iso);
+      const qLabel = document.getElementById('agendaQuarterLabel');
+      if (qLabel) qLabel.textContent = `Trimestre ${qInfo.label} · Scadenza recuperi ${formatShortDate(qInfo.deadline)}`;
+
+      const headingEl = document.getElementById('agendaDayHeading');
+      if (headingEl) headingEl.textContent = formatItalianDate(iso);
+
+      const stripEl = document.getElementById('weekMiniStrip');
+      if (stripEl) {
+        const centerDt = parseIsoDate(iso);
+        let stripHtml = '';
+        for (let offset = -3; offset <= 3; offset++) {
+          const dObj = new Date(centerDt.getFullYear(), centerDt.getMonth(), centerDt.getDate() + offset, 12, 0, 0);
+          const dIso = toIsoDate(dObj);
+          const isSel = dIso === iso;
+          const hol = getHolidayForDate(dIso, app.state.customHolidays);
+          const countAppts = app.state.appointments.filter((a) => a.date === dIso).length;
+
+          const cardStyle = isSel
+            ? 'bg-terracotta text-white border-terracotta shadow-sm'
+            : hol
+              ? 'bg-bordeauxSoft text-bordeaux border-bordeaux/30 hover:bg-bordeaux/10'
+              : 'bg-ivory text-espresso border-sandDark hover:bg-sand';
+
+          stripHtml += `
+            <button type="button" data-pick-date="${dIso}" class="p-2.5 rounded-2xl border text-left transition active:scale-95 ${cardStyle}">
+              <div class="text-[11px] font-bold uppercase opacity-80">${WEEKDAY_NAMES_IT[dObj.getDay()].slice(0, 3)}</div>
+              <div class="text-sm font-extrabold mt-0.5">${dObj.getDate()} ${dObj.toLocaleDateString('it-IT', { month: 'short' })}</div>
+              <div class="text-[11px] mt-1 font-semibold truncate">
+                ${hol ? `Festivo: ${hol.name}` : `${countAppts} ${countAppts === 1 ? 'seduta' : 'sedute'}`}
+              </div>
+            </button>
+          `;
+        }
+        stripEl.innerHTML = stripHtml;
+      }
+
+      const holiday = getHolidayForDate(iso, app.state.customHolidays);
+      const holBanner = document.getElementById('holidayDayBanner');
+      const holTitle = document.getElementById('holidayDayTitle');
+      const holSub = document.getElementById('holidayDaySubtitle');
+      const holBtn = document.getElementById('btnToggleCurrentDayHoliday');
+      if (holBanner) {
+        if (holiday) {
+          holBanner.classList.remove('hidden');
+          if (holTitle) holTitle.textContent = `Giornata festiva: ${holiday.name} (Non lavorativa)`;
+          if (holSub) {
+            holSub.textContent = holiday.builtin
+              ? 'Festività automatica: giornata non lavorativa.'
+              : 'Festività aggiunta manualmente: giornata non lavorativa.';
+          }
+          if (holBtn) {
+            holBtn.classList.toggle('hidden', Boolean(holiday.builtin));
+          }
+        } else {
+          holBanner.classList.add('hidden');
+        }
+      }
+
+      const dayAppts = app.state.appointments
+        .filter((a) => a.date === iso)
+        .sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+
+      const totalEuro = dayAppts.reduce((sum, a) => sum + (Number(a.price) || 0), 0);
+      const doneCount = dayAppts.filter((a) => a.status === 'done').length;
+      const statsEl = document.getElementById('agendaDayStats');
+      if (statsEl) {
+        statsEl.textContent = `${dayAppts.length} prestazioni (${doneCount} svolte) · Totale addebitabile giornata: ${totalEuro.toFixed(2)} €`;
+      }
+
+      const listEl = document.getElementById('daySessionsContainer');
+      if (!listEl) return;
+
+      if (dayAppts.length === 0) {
+        listEl.innerHTML = `
+          <div class="rounded-2xl bg-sand/70 border border-dashed border-sandDark p-6 text-center space-y-2">
+            <p class="text-sm font-bold text-espresso">Nessuna prestazione registrata per questa data</p>
+            <p class="text-xs text-muted">Puoi aggiungere una nuova seduta oppure applicare le ore ripetibili della settimana.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = dayAppts.map((appt) => {
+        const user = getUserById(appt.userId);
+        const isAbsentOrCancelled = ['absent_ge_24', 'absent_lt_24', 'operator_absent', 'vacation'].includes(appt.status);
+        const statusBadgeClass = appt.status === 'done'
+          ? 'bg-terracottaSoft text-terracotta border-terracotta/30'
+          : appt.status === 'absent_lt_24'
+            ? 'bg-ochreSoft text-ochre border-ochre/30'
+            : isAbsentOrCancelled
+              ? 'bg-bordeauxSoft text-bordeaux border-bordeaux/25'
+              : 'bg-sand text-espresso border-sandDark';
+
+        return `
+          <div class="rounded-2xl bg-sand/65 border border-sandDark p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-ivory border border-sandDark text-espresso">
+                  ${appt.time || '09:00'} (${Number(appt.duration) || 1}h)
+                </span>
+                <span class="text-base font-extrabold text-espresso ${appt.status === 'done' ? 'line-through-done' : ''}">
+                  ${escapeHtml(user.name)}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${statusBadgeClass}">
+                  ${STATUS_LABELS[appt.status] || appt.status}
+                </span>
+                ${appt.isRecovery ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-ambraSoft text-ambra border border-ambra/25">Recupero</span>` : ''}
+              </div>
+              <div class="text-xs text-muted flex flex-wrap items-center gap-2">
+                <span><strong>${SERVICE_LABELS[appt.serviceType] || appt.serviceType}</strong></span>
+                <span>·</span>
+                <span>Importo: <strong>${Number(appt.price || 0).toFixed(2)} €</strong></span>
+                ${appt.notes ? `<span>· ${escapeHtml(appt.notes)}</span>` : ''}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-quick-status="${appt.id}|done" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-terracotta hover:bg-terracottaDark text-white transition">
+                ✓ Svolta
+              </button>
+              <button type="button" data-quick-status="${appt.id}|absent_ge_24" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-ivory hover:bg-sandDark border border-sandDark text-espresso transition">
+                Assente &ge;24h
+              </button>
+              <button type="button" data-quick-status="${appt.id}|absent_lt_24" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-ochreSoft hover:bg-ochre/15 border border-ochre/25 text-ochre transition">
+                Assente &lt;24h
+              </button>
+              <button type="button" data-quick-status="${appt.id}|operator_absent" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-ambraSoft hover:bg-ambra/20 border border-ambra/25 text-ambra transition">
+                Assente io
+              </button>
+              <button type="button" data-substitute-appt="${appt.id}" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-espresso hover:bg-espresso/90 text-ivory transition">
+                Metti altro utente
+              </button>
+              <button type="button" data-edit-appt="${appt.id}" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-ivory hover:bg-sandDark border border-sandDark text-espresso transition">
+                Modifica
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCalendarView() {
+      const year = app.calendarDate.getFullYear();
+      const month = app.calendarDate.getMonth();
+      const heading = document.getElementById('calendarMonthTitle');
+      if (heading) {
+        heading.textContent = app.calendarDate.toLocaleDateString('it-IT', {
+          month: 'long',
+          year: 'numeric'
+        });
+      }
+
+      const holidayMap = getHolidaysMapForYear(year, app.state.customHolidays);
+      const grid = document.getElementById('fullCalendarGrid');
+      if (!grid) return;
+
+      const firstDay = new Date(year, month, 1, 12, 0, 0);
+      const startWeekday = firstDay.getDay() === 0 ? 6 : firstDay.getDay() - 1;
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      let html = '';
+      for (let i = 0; i < startWeekday; i++) {
+        html += `<div class="min-h-[78px] sm:min-h-[96px] rounded-2xl bg-sand/35 border border-sandDark/40"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dt = new Date(year, month, day, 12, 0, 0);
+        const iso = toIsoDate(dt);
+        const hol = holidayMap.get(iso);
+        const dayAppts = app.state.appointments.filter((a) => a.date === iso);
+        const isSunday = dt.getDay() === 0;
+        const isSelected = iso === app.selectedDate;
+        const hasVacation = dayAppts.some((a) => a.status === 'vacation');
+        const hasOpAbsent = dayAppts.some((a) => a.status === 'operator_absent');
+
+        let boxClass = 'bg-ivory border-sandDark hover:border-terracotta';
+        if (hol || isSunday || hasVacation) {
+          boxClass = 'bg-bordeauxSoft/80 border-bordeaux/30 text-bordeaux';
+        } else if (hasOpAbsent) {
+          boxClass = 'bg-ambraSoft/80 border-ambra/30';
+        }
+        if (isSelected) {
+          boxClass += ' ring-2 ring-terracotta';
+        }
+
+        html += `
+          <button type="button" data-cal-open-date="${iso}" class="min-h-[78px] sm:min-h-[96px] rounded-2xl border p-2 text-left flex flex-col justify-between transition active:scale-95 ${boxClass}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs sm:text-sm font-extrabold">${day}</span>
+              ${dayAppts.length > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-terracottaSoft text-terracotta">${dayAppts.length}</span>` : ''}
+            </div>
+            <div class="space-y-0.5 mt-1">
+              ${hol ? `<div class="text-[10px] font-extrabold leading-tight truncate">Festivo: ${escapeHtml(hol.name)}</div>` : ''}
+              ${!hol && isSunday ? `<div class="text-[10px] font-bold opacity-75">Domenica</div>` : ''}
+              ${!hol && hasVacation ? `<div class="text-[10px] font-extrabold">Ferie</div>` : ''}
+              ${!hol && hasOpAbsent ? `<div class="text-[10px] font-extrabold text-ambra">Assente io</div>` : ''}
+            </div>
+          </button>
+        `;
+      }
+
+      grid.innerHTML = html;
+
+      const customListEl = document.getElementById('customHolidaysList');
+      if (customListEl) {
+        if (app.state.customHolidays.length === 0) {
+          customListEl.innerHTML = `<span class="text-xs text-muted">Nessuna festività personalizzata aggiunta.</span>`;
+        } else {
+          customListEl.innerHTML = app.state.customHolidays.map((ch) => `
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-bordeauxSoft text-bordeaux border border-bordeaux/25">
+              ${formatShortDate(ch.date)} · ${escapeHtml(ch.name)}
+              <button type="button" data-del-holiday="${ch.date}" class="font-extrabold hover:underline">✕</button>
+            </span>
+          `).join('');
+        }
+      }
+    }
+
+    function renderUsersAndRecurringView() {
+      const sortedUsers = getSortedUsers();
+
+      const recUserSelect = document.getElementById('recUserSelect');
+      if (recUserSelect) {
+        recUserSelect.innerHTML = sortedUsers.map((u) => `
+          <option value="${u.id}">${escapeHtml(u.name)}</option>
+        `).join('');
+      }
+
+      const rulesEl = document.getElementById('recurringRulesList');
+      if (rulesEl) {
+        if (app.state.recurringRules.length === 0) {
+          rulesEl.innerHTML = `<p class="text-xs text-muted col-span-full">Nessuna seduta settimanale ripetibile impostata.</p>`;
+        } else {
+          const sortedRules = [...app.state.recurringRules].sort((a, b) => {
+            const nameCmp = compareUsersAlphabetically(getUserById(a.userId), getUserById(b.userId));
+            if (nameCmp !== 0) return nameCmp;
+            const wdCmp = (Number(a.weekday) || 0) - (Number(b.weekday) || 0);
+            if (wdCmp !== 0) return wdCmp;
+            return String(a.time || '').localeCompare(String(b.time || ''));
+          });
+
+          rulesEl.innerHTML = sortedRules.map((r) => {
+            const u = getUserById(r.userId);
+            return `
+              <div class="rounded-xl bg-sand/75 border border-sandDark p-3 flex items-center justify-between gap-2">
+                <div class="text-xs">
+                  <div class="font-extrabold text-espresso">${escapeHtml(u.name)}</div>
+                  <div class="text-muted mt-0.5">
+                    Ogni <strong>${WEEKDAY_NAMES_IT[r.weekday] || 'Giorno'}</strong> alle <strong>${r.time}</strong> · ${SERVICE_LABELS[r.serviceType] || r.serviceType}
+                  </div>
+                </div>
+                <button type="button" data-del-rule="${r.id}" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-bordeauxSoft text-bordeaux hover:bg-bordeaux/15">
+                  Elimina
+                </button>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      const usersGrid = document.getElementById('usersGridList');
+      if (!usersGrid) return;
+      if (sortedUsers.length === 0) {
+        usersGrid.innerHTML = `<div class="col-span-full bg-ivory border border-sandDark rounded-2xl p-6 text-center text-xs text-muted">Nessun utente in rubrica. Clicca "+ Nuovo Utente".</div>`;
+        return;
+      }
+
+      usersGrid.innerHTML = sortedUsers.map((u) => {
+        const userApptsCount = app.state.appointments.filter((a) => a.userId === u.id).length;
+        return `
+          <div class="bg-ivory border border-sandDark rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-lg font-extrabold text-espresso">${escapeHtml(u.name)}</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-terracottaSoft text-terracotta border border-terracotta/20">
+                  ${SERVICE_LABELS[u.defaultType] || 'Singola'}
+                </span>
+              </div>
+              <p class="text-xs text-muted">${escapeHtml(u.notes || 'Nessuna nota')}</p>
+              <p class="text-xs font-semibold text-espresso pt-1">Sedute registrate: ${userApptsCount}</p>
+            </div>
+
+            <div class="flex items-center gap-2 pt-2 border-t border-sandDark">
+              <button type="button" data-quick-add-user="${u.id}" class="flex-1 px-3 py-2 rounded-xl text-xs font-bold bg-terracotta hover:bg-terracottaDark text-white transition">
+                + Seduta oggi
+              </button>
+              <button type="button" data-edit-user="${u.id}" class="px-3 py-2 rounded-xl text-xs font-semibold bg-sand hover:bg-sandDark border border-sandDark text-espresso transition">
+                Modifica
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderRecoveriesView() {
+      const qFilter = document.getElementById('filterRecoveryQuarter')?.value || 'ALL';
+      const filtered = app.state.recoveries.filter((r) => qFilter === 'ALL' || r.quarter === qFilter);
+
+      const activeList = filtered.filter((r) => !r.recovered);
+      const doneList = filtered.filter((r) => r.recovered);
+
+      const activeEl = document.getElementById('activeRecoveriesList');
+      if (activeEl) {
+        if (activeList.length === 0) {
+          activeEl.innerHTML = `
+            <div class="rounded-2xl bg-ivory border border-dashed border-sandDark p-5 text-center text-xs text-muted">
+              Nessun recupero attivo da effettuare per il filtro selezionato.
+            </div>
+          `;
+        } else {
+          activeEl.innerHTML = activeList.map((r) => {
+            const u = getUserById(r.userId);
+            return `
+              <div class="rounded-2xl bg-ivory border border-sandDark p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-ambraSoft text-ambra border border-ambra/25">
+                      ${r.quarter} · Entro ${formatShortDate(r.deadline)}
+                    </span>
+                    <span class="text-sm sm:text-base font-extrabold text-espresso">${escapeHtml(u.name)}</span>
+                  </div>
+                  <p class="text-xs text-muted">
+                    Assenza del <strong>${formatShortDate(r.originalDate)}</strong> (${r.originalTime}) · ${SERVICE_LABELS[r.serviceType] || r.serviceType} · ${escapeHtml(r.reason)}
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" data-schedule-recovery="${r.id}" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sand hover:bg-sandDark border border-sandDark text-espresso transition">
+                    Fissa in agenda
+                  </button>
+                  <button type="button" data-toggle-recovery="${r.id}" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-terracotta hover:bg-terracottaDark text-white transition">
+                    ✓ Recuperato
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      const doneCountEl = document.getElementById('doneRecoveriesCount');
+      if (doneCountEl) doneCountEl.textContent = String(doneList.length);
+
+      const doneEl = document.getElementById('doneRecoveriesList');
+      if (doneEl) {
+        if (doneList.length === 0) {
+          doneEl.innerHTML = `<p class="text-xs text-muted">Ancora nessun recupero segnato come effettuato.</p>`;
+        } else {
+          doneEl.innerHTML = doneList.map((r) => {
+            const u = getUserById(r.userId);
+            return `
+              <div class="rounded-2xl bg-sand/60 border border-sandDark p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div class="text-xs line-through-done">
+                  <span class="font-extrabold text-espresso">${escapeHtml(u.name)}</span>
+                  <span class="text-muted"> · ${r.quarter} (assenza del ${formatShortDate(r.originalDate)} · ${SERVICE_LABELS[r.serviceType] || r.serviceType}${r.recoveredAt ? ` · scalato il ${formatShortDate(r.recoveredAt)}` : ''})</span>
+                </div>
+                <button type="button" data-toggle-recovery="${r.id}" class="px-3 py-1 rounded-xl text-xs font-semibold bg-ivory hover:bg-sandDark border border-sandDark text-espresso self-start sm:self-auto">
+                  Ripristina
+                </button>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+    }
+
+    function computeMonthlyReport(monthStr, childFilterId = 'ALL') {
+      const targetMonth = monthStr || toIsoDate(new Date()).slice(0, 7);
+      const monthAppts = app.state.appointments.filter((a) => (a.date || '').startsWith(targetMonth));
+      const sortedUsers = getSortedUsers();
+
+      const usersToInclude = childFilterId === 'ALL'
+        ? sortedUsers
+        : sortedUsers.filter((u) => u.id === childFilterId);
+
+      const rows = usersToInclude.map((user) => {
+        const list = monthAppts.filter((a) => a.userId === user.id);
+        let oreSvolte = 0;
+        let seduteCount = 0;
+        let assenzeGe24 = 0;
+        let assenzeLt24 = 0;
+        let assenzeOperatore = 0;
+        let ferieCount = 0;
+        let recuperiCount = 0;
+        let imponibile = 0;
+
+        list.forEach((a) => {
+          const dur = Number(a.duration) || 1;
+          const price = Number(a.price) || 0;
+          if (a.isRecovery) recuperiCount += 1;
+
+          if (a.status === 'done') {
+            oreSvolte += dur;
+            seduteCount += 1;
+            imponibile += price;
+          } else if (a.status === 'scheduled') {
+            seduteCount += 1;
+            imponibile += price;
+          } else if (a.status === 'absent_ge_24') {
+            assenzeGe24 += 1;
+          } else if (a.status === 'absent_lt_24') {
+            assenzeLt24 += 1;
+            imponibile += price;
+          } else if (a.status === 'operator_absent') {
+            assenzeOperatore += 1;
+          } else if (a.status === 'vacation') {
+            ferieCount += 1;
+          }
+        });
+
+        const recuperiScalatiMese = app.state.recoveries.filter(
+          (r) => r.userId === user.id && r.recovered && (r.recoveredAt || '').startsWith(targetMonth)
+        ).length;
+        const recuperiResiduiUtente = app.state.recoveries.filter(
+          (r) => r.userId === user.id && !r.recovered
+        ).length;
+
+        const bollo = imponibile > 76 ? 2 : 0;
+        const totaleDovuto = imponibile + bollo;
+
+        return {
+          user,
+          appointments: list,
+          oreSvolte,
+          seduteCount,
+          assenzeGe24,
+          assenzeLt24,
+          assenzeOperatore,
+          ferieCount,
+          recuperiCount,
+          recuperiScalatiMese,
+          recuperiResiduiUtente,
+          imponibile,
+          bollo,
+          totaleDovuto
+        };
+      });
+
+      return { targetMonth, rows };
+    }
+
+    function renderReportView() {
+      const monthPicker = document.getElementById('reportMonthPicker');
+      if (monthPicker && !monthPicker.value) {
+        monthPicker.value = app.selectedDate.slice(0, 7);
+      }
+      const currentMonth = monthPicker?.value || app.selectedDate.slice(0, 7);
+      const sortedUsers = getSortedUsers();
+
+      const childSelect = document.getElementById('reportChildFilter');
+      if (childSelect) {
+        const prevVal = childSelect.value || 'ALL';
+        childSelect.innerHTML = `<option value="ALL">Tutti i bambini / utenti</option>` + sortedUsers.map((u) => `
+          <option value="${u.id}">${escapeHtml(u.name)}</option>
+        `).join('');
+        childSelect.value = Array.from(childSelect.options).some((o) => o.value === prevVal) ? prevVal : 'ALL';
+      }
+
+      const selectedChild = childSelect?.value || 'ALL';
+      const { rows } = computeMonthlyReport(currentMonth, selectedChild);
+
+      const totalHours = rows.reduce((s, r) => s + r.oreSvolte, 0);
+      const totalImponibile = rows.reduce((s, r) => s + r.imponibile, 0);
+      const totalBollo = rows.reduce((s, r) => s + r.bollo, 0);
+      const totalGenerale = rows.reduce((s, r) => s + r.totaleDovuto, 0);
+
+      const kpiGrid = document.getElementById('reportKpiGrid');
+      if (kpiGrid) {
+        kpiGrid.innerHTML = `
+          <div class="rounded-2xl bg-ivory border border-sandDark p-4">
+            <div class="text-xs font-bold text-muted">Ore svolte nel mese</div>
+            <div class="text-2xl font-extrabold text-espresso mt-1">${totalHours} h</div>
+          </div>
+          <div class="rounded-2xl bg-ivory border border-sandDark p-4">
+            <div class="text-xs font-bold text-muted">Compensi / Addebiti</div>
+            <div class="text-2xl font-extrabold text-espresso mt-1">${totalImponibile.toFixed(2)} €</div>
+          </div>
+          <div class="rounded-2xl bg-ivory border border-sandDark p-4">
+            <div class="text-xs font-bold text-muted">Marche da bollo (€2 &gt; €76)</div>
+            <div class="text-2xl font-extrabold text-terracotta mt-1">${totalBollo.toFixed(2)} €</div>
+          </div>
+          <div class="rounded-2xl bg-ivory border border-sandDark p-4">
+            <div class="text-xs font-bold text-muted">Totale complessivo</div>
+            <div class="text-2xl font-extrabold text-espresso mt-1">${totalGenerale.toFixed(2)} €</div>
+          </div>
+        `;
+      }
+
+      const breakdownEl = document.getElementById('reportChildrenBreakdown');
+      if (!breakdownEl) return;
+
+      if (rows.length === 0) {
+        breakdownEl.innerHTML = `<div class="bg-ivory border border-sandDark rounded-3xl p-6 text-center text-xs text-muted">Nessun dato disponibile per il filtro selezionato.</div>`;
+        return;
+      }
+
+      breakdownEl.innerHTML = rows.map((r) => {
+        const itemsHtml = r.appointments.length === 0
+          ? `<p class="text-xs text-muted">Nessuna prestazione nel mese selezionato.</p>`
+          : `<ul class="divide-y divide-sandDark/60 text-xs">
+              ${r.appointments.map((a) => `
+                <li class="py-2 flex flex-wrap items-center justify-between gap-2">
+                  <span>
+                    <strong>${formatShortDate(a.date)}</strong> · ${a.time} (${a.duration || 1}h) ·
+                    ${SERVICE_LABELS[a.serviceType] || a.serviceType} ·
+                    <em>${STATUS_LABELS[a.status] || a.status}</em>
+                    ${a.isRecovery ? ' · [Recupero]' : ''}
+                  </span>
+                  <span class="font-extrabold text-espresso">${Number(a.price || 0).toFixed(2)} €</span>
+                </li>
+              `).join('')}
+            </ul>`;
+
+        return `
+          <div class="bg-ivory border border-sandDark rounded-3xl p-4 sm:p-6 space-y-3 print-box">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-sandDark">
+              <div>
+                <h3 class="text-xl font-extrabold text-espresso">${escapeHtml(r.user.name)}</h3>
+                <p class="text-xs text-muted mt-0.5">
+                  Ore svolte: <strong>${r.oreSvolte}h</strong> · Assenze &ge;24h: <strong>${r.assenzeGe24}</strong> · Assenze &lt;24h (addebitate): <strong>${r.assenzeLt24}</strong> · Assente io: <strong>${r.assenzeOperatore}</strong> · Ferie: <strong>${r.ferieCount}</strong> · Recuperi scalati: <strong>${r.recuperiScalatiMese}</strong> · Residui: <strong>${r.recuperiResiduiUtente}</strong>
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-xl text-xs font-extrabold bg-terracottaSoft text-terracotta border border-terracotta/25">
+                  Totale: ${r.totaleDovuto.toFixed(2)} € ${r.bollo > 0 ? `(incl. bollo ${r.bollo.toFixed(2)} €)` : ''}
+                </span>
+                <button type="button" data-dl-single-txt="${r.user.id}" class="no-print px-3 py-1.5 rounded-xl text-xs font-bold bg-sand hover:bg-sandDark border border-sandDark text-espresso">
+                  Scarica .txt
+                </button>
+                <button type="button" data-dl-single-csv="${r.user.id}" class="no-print px-3 py-1.5 rounded-xl text-xs font-bold bg-espresso hover:bg-espresso/90 text-ivory">
+                  Scarica .csv
+                </button>
+              </div>
+            </div>
+            ${itemsHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      sortUsersInState();
+      renderHeaderBadges();
+      renderAgendaView();
+      renderCalendarView();
+      renderUsersAndRecurringView();
+      renderRecoveriesView();
+      renderReportView();
+    }
+
+    function buildChildReportText(row, monthStr) {
+      const lines = [
+        `RESOCONTO MENSILE — DOTT.SSA CATERINA LISCA (PEDAGOGISTA)`,
+        `Mese di riferimento: ${monthStr}`,
+        `Utente / Bambino: ${row.user.name}`,
+        `------------------------------------------------------------`,
+        `Ore svolte: ${row.oreSvolte} h`,
+        `Assenze >= 24h (non addebitate · recuperabili): ${row.assenzeGe24}`,
+        `Assenze < 24h (addebitate · non recuperabili): ${row.assenzeLt24}`,
+        `Assente io (non addebitate · recuperabili): ${row.assenzeOperatore}`,
+        `Ferie: ${row.ferieCount}`,
+        `Recuperi scalati nel mese: ${row.recuperiScalatiMese}`,
+        `Recuperi ancora da fare (residui): ${row.recuperiResiduiUtente}`,
+        `------------------------------------------------------------`,
+        `Dettaglio prestazioni:`
+      ];
+
+      if (row.appointments.length === 0) {
+        lines.push(`- Nessuna prestazione registrata nel mese.`);
+      } else {
+        row.appointments.forEach((a) => {
+          lines.push(
+            `- ${formatShortDate(a.date)} ${a.time} (${a.duration || 1}h) | ${SERVICE_LABELS[a.serviceType] || a.serviceType} | ${STATUS_LABELS[a.status] || a.status} | ${Number(a.price || 0).toFixed(2)} €${a.notes ? ` | Note: ${a.notes}` : ''}`
+          );
+        });
+      }
+
+      lines.push(`------------------------------------------------------------`);
+      lines.push(`Imponibile / Addebiti: ${row.imponibile.toFixed(2)} €`);
+      lines.push(`Imposta di bollo (2,00 € se totale > 76,00 €): ${row.bollo.toFixed(2)} €`);
+      lines.push(`TOTALE DOVUTO: ${row.totaleDovuto.toFixed(2)} €`);
+      return lines.join('\n');
+    }
+
+    function triggerFileDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadReportTxt(specificUserId = null) {
+      const monthStr = document.getElementById('reportMonthPicker')?.value || app.selectedDate.slice(0, 7);
+      const filterId = specificUserId || document.getElementById('reportChildFilter')?.value || 'ALL';
+      const { rows } = computeMonthlyReport(monthStr, filterId);
+
+      if (rows.length === 0) {
+        showNotice('Nessun bambino/utente trovato per il download.');
+        return;
+      }
+
+      const safeSlug = (str) => str.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+      const fullText = rows.map((r) => buildChildReportText(r, monthStr)).join('\n\n====================\n\n');
+      const fileLabel = rows.length === 1 ? safeSlug(rows[0].user.name) : 'tutti_utenti';
+      triggerFileDownload(fullText, `resoconto_${fileLabel}_${monthStr}.txt`, 'text/plain;charset=utf-8');
+      showNotice(`Resoconto (.txt) scaricato per ${rows.length === 1 ? rows[0].user.name : 'tutti gli utenti'}.`);
+    }
+
+    function downloadReportCsv(specificUserId = null) {
+      const monthStr = document.getElementById('reportMonthPicker')?.value || app.selectedDate.slice(0, 7);
+      const filterId = specificUserId || document.getElementById('reportChildFilter')?.value || 'ALL';
+      const { rows } = computeMonthlyReport(monthStr, filterId);
+
+      const header = ['Mese', 'Utente', 'Data', 'Ora', 'Ore', 'Prestazione', 'Stato', 'Recupero', 'Importo_EUR', 'Bollo_Utente_EUR', 'Totale_Utente_EUR'];
+      const csvRows = [header.join(';')];
+
+      rows.forEach((r) => {
+        if (r.appointments.length === 0) {
+          csvRows.push([
+            monthStr,
+            `"${r.user.name.replace(/"/g, '""')}"`,
+            '', '', r.oreSvolte, '', '', '',
+            r.imponibile.toFixed(2),
+            r.bollo.toFixed(2),
+            r.totaleDovuto.toFixed(2)
+          ].join(';'));
+        } else {
+          r.appointments.forEach((a) => {
+            csvRows.push([
+              monthStr,
+              `"${r.user.name.replace(/"/g, '""')}"`,
+              a.date,
+              a.time,
+              a.duration || 1,
+              `"${(SERVICE_LABELS[a.serviceType] || a.serviceType).replace(/"/g, '""')}"`,
+              `"${(STATUS_LABELS[a.status] || a.status).replace(/"/g, '""')}"`,
+              a.isRecovery ? 'Si' : 'No',
+              Number(a.price || 0).toFixed(2),
+              r.bollo.toFixed(2),
+              r.totaleDovuto.toFixed(2)
+            ].join(';'));
+          });
+        }
+      });
+
+      const safeSlug = (str) => str.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+      const fileLabel = rows.length === 1 ? safeSlug(rows[0].user.name) : 'tutti_utenti';
+      triggerFileDownload('\uFEFF' + csvRows.join('\n'), `resoconto_${fileLabel}_${monthStr}.csv`, 'text/csv;charset=utf-8');
+      showNotice(`Resoconto (.csv) scaricato per ${rows.length === 1 ? rows[0].user.name : 'tutti gli utenti'}.`);
+    }
+
+    function setQuickNewChildMode(enabled) {
+      const box = document.getElementById('quickNewChildBox');
+      const inp = document.getElementById('sessionNewUserNameInput');
+      const sel = document.getElementById('sessionUserSelect');
+      if (!box || !inp || !sel) return;
+      box.classList.toggle('hidden', !enabled);
+      sel.disabled = enabled;
+      if (enabled) {
+        inp.focus();
+      } else {
+        inp.value = '';
+      }
+    }
+
+    function openSessionModal(editAppt = null, presetUserId = null) {
+      const modal = document.getElementById('modalSession');
+      const sortedUsers = getSortedUsers();
+      const userSelect = document.getElementById('sessionUserSelect');
+      if (userSelect) {
+        userSelect.innerHTML = sortedUsers.map((u) => `
+          <option value="${u.id}">${escapeHtml(u.name)}</option>
+        `).join('');
+      }
+
+      setQuickNewChildMode(false);
+
+      const idInput = document.getElementById('sessionEditId');
+      const recIdInput = document.getElementById('sessionLinkedRecoveryId');
+      const dateInput = document.getElementById('sessionDateInput');
+      const timeInput = document.getElementById('sessionTimeInput');
+      const durInput = document.getElementById('sessionDurationInput');
+      const typeSelect = document.getElementById('sessionTypeSelect');
+      const priceInput = document.getElementById('sessionPriceInput');
+      const statusSelect = document.getElementById('sessionStatusSelect');
+      const isRecChk = document.getElementById('sessionIsRecoveryInput');
+      const repeatWeeklyChk = document.getElementById('sessionRepeatWeeklyInput');
+      const deleteRepeatBox = document.getElementById('deleteRepeatWeeklyBox');
+      const deleteRepeatChk = document.getElementById('sessionDeleteRepeatWeeklyInput');
+      const notesInput = document.getElementById('sessionNotesInput');
+      const delBtn = document.getElementById('btnDeleteSession');
+      const titleEl = document.getElementById('modalSessionTitle');
+
+      if (editAppt) {
+        if (titleEl) titleEl.textContent = 'Modifica Seduta';
+        idInput.value = editAppt.id;
+        recIdInput.value = editAppt.recoveryId || '';
+        userSelect.value = editAppt.userId;
+        dateInput.value = editAppt.date;
+        timeInput.value = editAppt.time || '15:00';
+        durInput.value = editAppt.duration || 1;
+        typeSelect.value = editAppt.serviceType || 'singola';
+        priceInput.value = Number(editAppt.price ?? getRateForService(editAppt.serviceType, editAppt.date));
+        statusSelect.value = editAppt.status || 'scheduled';
+        isRecChk.checked = Boolean(editAppt.isRecovery);
+        if (repeatWeeklyChk) repeatWeeklyChk.checked = false;
+        if (deleteRepeatBox) deleteRepeatBox.classList.remove('hidden');
+        if (deleteRepeatChk) deleteRepeatChk.checked = false;
+        notesInput.value = editAppt.notes || '';
+        delBtn.classList.remove('hidden');
+      } else {
+        if (titleEl) titleEl.textContent = 'Nuova Seduta';
+        idInput.value = '';
+        recIdInput.value = '';
+        const chosenUser = presetUserId ? getUserById(presetUserId) : sortedUsers[0];
+        if (chosenUser) userSelect.value = chosenUser.id;
+        dateInput.value = app.selectedDate;
+        timeInput.value = '15:00';
+        durInput.value = 1;
+        const defType = chosenUser?.defaultType || 'singola';
+        typeSelect.value = defType;
+        priceInput.value = getRateForService(defType, app.selectedDate);
+        statusSelect.value = 'scheduled';
+        isRecChk.checked = false;
+        if (repeatWeeklyChk) repeatWeeklyChk.checked = false;
+        if (deleteRepeatBox) deleteRepeatBox.classList.add('hidden');
+        if (deleteRepeatChk) deleteRepeatChk.checked = false;
+        notesInput.value = '';
+        delBtn.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSessionModal() {
+      const modal = document.getElementById('modalSession');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function openSubstituteModal(sourceApptId) {
+      const src = app.state.appointments.find((a) => a.id === sourceApptId);
+      if (!src) return;
+      const srcUser = getUserById(src.userId);
+      const sortedUsers = getSortedUsers();
+      const modal = document.getElementById('modalSubstitute');
+      const infoEl = document.getElementById('substituteSlotInfo');
+      const targetSel = document.getElementById('subTargetUserSelect');
+      const typeSel = document.getElementById('subTypeSelect');
+      const recChk = document.getElementById('subIsRecoveryInput');
+
+      document.getElementById('subSourceSessionId').value = src.id;
+      if (infoEl) {
+        infoEl.textContent = `Slot del ${formatShortDate(src.date)} alle ${src.time} (precedente: ${srcUser.name}). Scegli l'utente che prenderà questo posto.`;
+      }
+      if (targetSel) {
+        const candidates = sortedUsers.filter((u) => u.id !== src.userId);
+        const listForSelect = candidates.length > 0 ? candidates : sortedUsers;
+        targetSel.innerHTML = listForSelect.map((u) => `<option value="${u.id}">${escapeHtml(u.name)}</option>`).join('');
+      }
+      if (typeSel) typeSel.value = src.serviceType || 'singola';
+      if (recChk) recChk.checked = false;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSubstituteModal() {
+      const modal = document.getElementById('modalSubstitute');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function openUserModal(editUser = null) {
+      const modal = document.getElementById('modalUser');
+      const titleEl = document.getElementById('modalUserTitle');
+      const delBtn = document.getElementById('btnDeleteUser');
+
+      if (editUser) {
+        if (titleEl) titleEl.textContent = 'Modifica Utente';
+        document.getElementById('userEditId').value = editUser.id;
+        document.getElementById('userNameInput').value = editUser.name;
+        document.getElementById('userDefaultTypeSelect').value = editUser.defaultType || 'singola';
+        document.getElementById('userNotesInput').value = editUser.notes || '';
+        delBtn.classList.remove('hidden');
+      } else {
+        if (titleEl) titleEl.textContent = 'Nuovo Utente';
+        document.getElementById('userEditId').value = '';
+        document.getElementById('userNameInput').value = '';
+        document.getElementById('userDefaultTypeSelect').value = 'singola';
+        document.getElementById('userNotesInput').value = '';
+        delBtn.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeUserModal() {
+      const modal = document.getElementById('modalUser');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function openCloudModal() {
+      document.getElementById('cloudRoomCodeInput').value = app.cloudCfg.roomCode || DEFAULT_ROOM_CODE;
+      document.getElementById('cloudDatabaseUrlInput').value = app.cloudCfg.databaseUrl || DEFAULT_FIREBASE_URL;
+      document.getElementById('cloudApiKeyInput').value = app.cloudCfg.apiKey || '';
+      const modal = document.getElementById('modalCloud');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCloudModal() {
+      const modal = document.getElementById('modalCloud');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-tab');
+          if (tab) switchTab(tab);
+        });
+      });
+
+      document.getElementById('btnCloseNotice')?.addEventListener('click', hideNotice);
+
+      document.getElementById('btnGoToday')?.addEventListener('click', () => {
+        app.selectedDate = toIsoDate(new Date());
+        renderAll();
+      });
+
+      document.getElementById('agendaDateInput')?.addEventListener('change', (e) => {
+        if (e.target.value) {
+          app.selectedDate = e.target.value;
+          renderAll();
+        }
+      });
+
+      document.getElementById('btnPrevDay')?.addEventListener('click', () => {
+        const dt = parseIsoDate(app.selectedDate);
+        dt.setDate(dt.getDate() - 1);
+        app.selectedDate = toIsoDate(dt);
+        renderAll();
+      });
+
+      document.getElementById('btnNextDay')?.addEventListener('click', () => {
+        const dt = parseIsoDate(app.selectedDate);
+        dt.setDate(dt.getDate() + 1);
+        app.selectedDate = toIsoDate(dt);
+        renderAll();
+      });
+
+      document.getElementById('btnGenerateWeekFromRecurring')?.addEventListener('click', () => {
+        applyRecurringRulesToWeek(app.selectedDate);
+      });
+
+      document.getElementById('btnApplyRecurringNow')?.addEventListener('click', () => {
+        applyRecurringRulesToWeek(app.selectedDate);
+        switchTab('agenda');
+      });
+
+      document.getElementById('btnMarkWholeDayDone')?.addEventListener('click', markWholeDayDone);
+      document.getElementById('btnUnmarkWholeDayDone')?.addEventListener('click', unmarkWholeDayDone);
+      document.getElementById('btnWholeDayOperatorAbsent')?.addEventListener('click', () => applyWholeDayAbsence('operator_absent'));
+      document.getElementById('btnWholeDayVacation')?.addEventListener('click', () => applyWholeDayAbsence('vacation'));
+      document.getElementById('btnMarkCurrentDayHoliday')?.addEventListener('click', () => toggleDayHoliday(app.selectedDate));
+      document.getElementById('btnToggleCurrentDayHoliday')?.addEventListener('click', () => toggleDayHoliday(app.selectedDate));
+
+      document.getElementById('btnCalPrevMonth')?.addEventListener('click', () => {
+        app.calendarDate = new Date(app.calendarDate.getFullYear(), app.calendarDate.getMonth() - 1, 1, 12, 0, 0);
+        renderCalendarView();
+      });
+      document.getElementById('btnCalNextMonth')?.addEventListener('click', () => {
+        app.calendarDate = new Date(app.calendarDate.getFullYear(), app.calendarDate.getMonth() + 1, 1, 12, 0, 0);
+        renderCalendarView();
+      });
+      document.getElementById('btnCalPrevYear')?.addEventListener('click', () => {
+        app.calendarDate = new Date(app.calendarDate.getFullYear() - 1, app.calendarDate.getMonth(), 1, 12, 0, 0);
+        renderCalendarView();
+      });
+      document.getElementById('btnCalNextYear')?.addEventListener('click', () => {
+        app.calendarDate = new Date(app.calendarDate.getFullYear() + 1, app.calendarDate.getMonth(), 1, 12, 0, 0);
+        renderCalendarView();
+      });
+      document.getElementById('btnCalToday')?.addEventListener('click', () => {
+        const now = new Date();
+        app.selectedDate = toIsoDate(now);
+        app.calendarDate = new Date(now.getFullYear(), now.getMonth(), 1, 12, 0, 0);
+        renderAll();
+      });
+
+      document.getElementById('formAddCustomHoliday')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const dVal = document.getElementById('customHolidayDate').value;
+        const nVal = document.getElementById('customHolidayName').value.trim();
+        if (!dVal || !nVal) return;
+        const idx = app.state.customHolidays.findIndex((h) => h.date === dVal);
+        if (idx !== -1) {
+          app.state.customHolidays[idx].name = nVal;
+        } else {
+          app.state.customHolidays.push({ date: dVal, name: nVal });
+        }
+        document.getElementById('customHolidayName').value = '';
+        persistState(true);
+        showNotice(`Festività salvata: ${nVal} (${formatShortDate(dVal)}).`);
+      });
+
+      document.getElementById('formRecurringRule')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const userId = document.getElementById('recUserSelect').value;
+        const weekday = Number(document.getElementById('recWeekdaySelect').value) || 1;
+        const time = document.getElementById('recTimeInput').value || '15:00';
+        const serviceType = document.getElementById('recTypeSelect').value || 'singola';
+        if (!userId) return;
+
+        app.state.recurringRules.push({
+          id: `rec_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          userId,
+          weekday,
+          time,
+          duration: 1,
+          serviceType,
+          notes: 'Seduta settimanale ripetibile'
+        });
+        persistState(true);
+        showNotice('Seduta settimanale ripetibile salvata.');
+      });
+
+      document.getElementById('btnOpenNewAppt')?.addEventListener('click', () => openSessionModal(null));
+      document.getElementById('btnCloseSessionModal')?.addEventListener('click', closeSessionModal);
+      document.getElementById('btnCancelSessionModal')?.addEventListener('click', closeSessionModal);
+
+      document.getElementById('btnToggleQuickNewChild')?.addEventListener('click', () => {
+        const box = document.getElementById('quickNewChildBox');
+        const willOpen = box?.classList.contains('hidden');
+        setQuickNewChildMode(Boolean(willOpen));
+      });
+
+      function updateSessionModalPrice() {
+        const tVal = document.getElementById('sessionTypeSelect').value;
+        const dVal = document.getElementById('sessionDateInput').value || app.selectedDate;
+        const stVal = document.getElementById('sessionStatusSelect').value;
+        const durVal = Number(document.getElementById('sessionDurationInput').value) || 1;
+        const isZeroStatus = ['absent_ge_24', 'operator_absent', 'vacation'].includes(stVal);
+        const unitRate = getRateForService(tVal, dVal);
+        document.getElementById('sessionPriceInput').value = isZeroStatus ? 0 : Math.round(unitRate * durVal * 100) / 100;
+      }
+
+      document.getElementById('sessionDurationInput')?.addEventListener('input', updateSessionModalPrice);
+      document.getElementById('sessionDurationInput')?.addEventListener('change', updateSessionModalPrice);
+
+      document.getElementById('sessionTypeSelect')?.addEventListener('change', () => {
+        updateSessionModalPrice();
+      });
+
+      document.getElementById('sessionDateInput')?.addEventListener('change', () => {
+        updateSessionModalPrice();
+      });
+
+      document.getElementById('sessionStatusSelect')?.addEventListener('change', () => {
+        updateSessionModalPrice();
+      });
+
+      document.getElementById('formSession')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('sessionEditId').value;
+        let userId = document.getElementById('sessionUserSelect').value;
+        const newChildName = (document.getElementById('sessionNewUserNameInput')?.value || '').trim();
+        const quickBoxOpen = !document.getElementById('quickNewChildBox')?.classList.contains('hidden');
+
+        const date = document.getElementById('sessionDateInput').value;
+        const time = document.getElementBy
